@@ -5,6 +5,7 @@ import { useProgress } from '../hooks/useProgress';
 import NarratorVoice from '../components/NarratorVoice';
 import Callout from '../components/Callout';
 import ModularWarmup from '../components/ModularWarmup';
+import SessionGame from '../components/SessionGame';
 import SessionExplainer from '../components/SessionExplainer';
 import { SpotTheBug, FillInBlank, CodeMagnets, BeTheInterpreter } from '../exercises';
 
@@ -84,7 +85,7 @@ export default function ExerciseLessonPage() {
         </NarratorVoice>
       )}
 
-      {topicId === '2' && lessonSlug === 'sessions-and-cookies' && <SessionExplainer />}
+      {topicId === '2' && lessonSlug === 'sessions-and-cookies' && <><SessionExplainer /><SessionGame /></>}
 
       {topicId === '2' && lessonSlug === 'modular-coding-and-reusability' && <ModularWarmup />}
 
