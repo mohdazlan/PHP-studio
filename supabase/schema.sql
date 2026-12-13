@@ -23,6 +23,7 @@ create index if not exists idx_attempt_logs_exercise_time
   on public.attempt_logs (exercise_id, created_at desc);
 
 alter table public.attempt_logs enable row level security;
+grant insert on table public.attempt_logs to service_role;
 
 -- 2. Hourly rate-limit state for POST /api/hint (10 requests / anonymous_id / hour)
 create table if not exists public.hint_rate_limits (
