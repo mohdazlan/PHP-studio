@@ -1,0 +1,123 @@
+# PHP Learning Studio
+
+A Head First-inspired interactive learning companion for **DFP40443 Full-Stack Web Development**.
+
+Covers all five course topics (Weeks 1–14) with four exercise types: Spot the Bug, Fill in the Blank, Code Magnets, and Be the Interpreter.
+
+> **Theme:** Every example, exercise, and scenario is built around a **Student Management System (SMS) portal** — the same project students will build throughout the course.
+
+## Quick start
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # Production build → dist/
+npm run preview    # Preview production build
+```
+
+## Project structure
+
+```
+src/
+├── App.jsx                    # Route tree (React Router v7)
+├── main.jsx                   # Entry point
+├── style.css                  # Design system (CSS custom properties)
+├── forms.js                   # Google Forms URLs (research)
+├── components/
+│   ├── Layout.jsx             # Header + Sidebar + Outlet + Footer
+│   ├── Sidebar.jsx            # Collapsible topic nav with progress
+│   ├── Callout.jsx            # warning | tip | brain-teaser | do-this
+│   ├── CodePanel.jsx          # Dark code block with line numbers
+│   ├── NarratorVoice.jsx      # Head First narrator bubble
+│   └── ExerciseCard.jsx       # Shared exercise wrapper (hints + solution)
+├── exercises/
+│   ├── SpotTheBug.jsx         # Click-the-buggy-line exercise
+│   ├── FillInBlank.jsx        # Inline input blanks in code
+│   ├── CodeMagnets.jsx        # Drag-and-drop tokens (touch-friendly)
+│   ├── BeTheInterpreter.jsx   # Predict PHP output
+│   ├── MultipleChoiceQuiz.jsx # Concept lesson quiz
+│   └── index.js               # Barrel export
+├── pages/
+│   ├── HomePage.jsx           # Course overview landing
+│   ├── TopicOverviewPage.jsx  # Topic intro + lesson cards
+│   ├── ConceptLessonPage.jsx  # T1 & T5 (concept + quiz)
+│   ├── ExerciseLessonPage.jsx # T2–T4 (Head First exercises)
+│   ├── LessonPage.jsx         # Smart router (concept vs exercise)
+│   └── ResearchPage.jsx       # Voluntary research participation
+├── data/
+│   ├── curriculum.js          # Full 5-topic navigation tree
+│   ├── schema.md              # Exercise data shape documentation
+│   ├── topic1.js              # T1 concept + quiz content
+│   ├── topic2.js              # T2 PHP exercise content (5 lessons)
+│   ├── topic3.js              # T3 MySQL exercise content
+│   ├── topic4.js              # T4 Dynamic app exercise content
+│   └── topic5.js              # T5 concept + quiz content
+├── hooks/
+│   ├── useProgress.js         # localStorage progress (pls-progress-v2)
+│   └── useResearchConsent.js  # Opt-in consent + opaque anonymous ID
+└── utils/
+    └── researchLog.js         # Consent-gated /api/log + /api/hint helpers
+
+api/
+├── hint.js                    # Vercel POST /api/hint (OpenAI + guardrails + rate limit)
+├── log.js                     # Vercel POST /api/log (consent-gated Supabase insert)
+└── _lib/
+    ├── exerciseAnswers.js     # Server-side exercise secret token index
+    ├── hintGuardrails.js      # System prompt + second-layer validator + fallback
+    ├── rateLimit.js           # 10 req/hr per anonymous ID limiter
+    └── supabase.js            # Server-side Supabase REST client
+
+supabase/
+├── README.md                  # Supabase project account & setup notes
+└── schema.sql                 # attempt_logs + hint_rate_limits tables & RPC
+```
+
+## AI Hint & Anonymous Research Logging (Vercel + OpenAI + Supabase)
+
+1. Sign in to Supabase (`mhdazlan.abaziz.dev@gmail.com`) and run `supabase/schema.sql` in the SQL Editor (see `supabase/README.md`).
+2. Copy `.env.example` values into Vercel Environment Variables (`OPENAI_API_KEY`, `OPENAI_MODEL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`).
+3. Nothing is logged to `attempt_logs` unless the student explicitly ticks the consent checkbox on `/research`. Names and student IDs are never collected or logged.
+
+## Routes
+
+| Path | Page |
+|------|------|
+| `/` | Course overview home |
+| `/topic/:topicId` | Topic overview |
+| `/topic/:topicId/:lessonSlug` | Lesson (concept or exercise) |
+| `/research` | Research participation (pre/post-test) |
+
+## Course topics
+
+| # | Topic | Weeks | Type |
+|---|-------|-------|------|
+| 1.0 | Advanced Web Development Concepts | W1–W2 | Concept + Quiz |
+| 2.0 | Server-Side Development with PHP | W2–W4 | Head First Exercises |
+| 3.0 | Database Integration with MySQL | W5–W7 | Head First Exercises |
+| 4.0 | Building Dynamic Web Applications | W8–W12 | Head First Exercises |
+| 5.0 | Advanced Features, AJAX & Deployment | W12–W14 | Concept + Quiz |
+
+## Topic 2.0 — Lessons
+
+| # | Slug | Title |
+|---|------|-------|
+| 1 | `php-syntax-fundamentals` | PHP Syntax & Variables |
+| 2 | `control-flow-functions` | Control Flow & Loops |
+| 3 | `functions` | Functions, Arguments & Return Values |
+| 4 | `arrays` | Arrays — Numeric, Associative & Multidimensional |
+| 5 | `forms-and-superglobals` | Forms & Superglobals |
+| 6 | `sessions-and-cookies` | Sessions & Cookies |
+| 7 | `secure-coding` | Secure Coding Practices |
+
+> Lessons 3 & 4 (`functions`, `arrays`) were added 2026-12-11 with full SMS-themed exercises. All Topic 2.0 examples use Student Management System context (students, marks, GPA, enrolment).
+
+## Adding content
+
+Exercise data lives in `src/data/topic*.js`. See `src/data/schema.md` for the data shape each exercise type expects. No changes to exercise components are needed to add new exercises — just add objects to the `exercises` array in the lesson.
+
+## Code conventions
+
+- All PHP in exercises uses **procedural style** — no PDO, no OOP
+- Database exercises use `mysqli_*` functions only
+- Variable names: `$snake_case`; function names: `snake_case()`; file/folder names: `lowercase-with-hyphens`
+- All exercise scenarios reference the **Student Management System portal** (students, courses, marks, GPA, enrolment status)
