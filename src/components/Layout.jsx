@@ -1,6 +1,7 @@
 import React from 'react';
 import { Outlet, Link } from 'react-router-dom';
 import Sidebar from './Sidebar';
+import ParticipantAuthBar from './ParticipantAuthBar';
 
 export default function Layout() {
   return (
@@ -19,6 +20,7 @@ export default function Layout() {
             <Link className="header-link" to="/research">
               Research Participation
             </Link>
+            <ParticipantAuthBar />
           </nav>
         </div>
       </header>

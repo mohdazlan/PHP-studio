@@ -109,7 +109,7 @@ header {
 }
 .brandmark span { color: var(--text); }
 
-.header-nav { display: flex; align-items: center; gap: 20px; }
+.header-nav { display: flex; align-items: center; gap: 16px; }
 .header-link {
   text-decoration: none;
   font-size: 14px;
@@ -119,6 +119,93 @@ header {
   transition: color 0.15s, border-color 0.15s;
 }
 .header-link:hover { color: var(--brand); border-color: var(--brand); }
+
+.participant-status { display: flex; align-items: center; gap: 10px; }
+.participant-badge {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.header-auth-btn {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+  background: transparent;
+  border: 1px solid var(--brand);
+  border-radius: var(--radius-sm);
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.header-auth-btn:hover { background: var(--brand); color: #fff; }
+
+.auth-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 300;
+}
+.auth-modal {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+.auth-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.auth-modal-header h2 { margin: 0; font-size: 20px; }
+.auth-modal-close {
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.auth-modal-note { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+.auth-mode-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.auth-mode-tab {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-mode-tab.active {
+  border-color: var(--brand);
+  background: var(--brand-light);
+  color: var(--brand);
+}
+.auth-form { display: flex; flex-direction: column; gap: 12px; }
+.auth-form label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; }
+.auth-form input {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--text);
+}
+.auth-form input:focus { outline: none; border-color: var(--brand); }
+.auth-form-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
 
 /* ── Layout shell ────────────────────────────────────────── */
 main {

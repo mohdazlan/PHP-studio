@@ -1,6 +1,6 @@
 import { getSupabaseConfig, supabaseRequest } from './_lib/supabase.js';
 
-const ANON_ID_PATTERN = /^[a-zA-Z0-9_-]{8,128}$/;
+const ANON_ID_PATTERN = /^[a-zA-Z0-9_-]{4,128}$/;
 const FORBIDDEN_PII_KEYS = new Set([
   'name',
   'studentid',
@@ -49,7 +49,7 @@ function validateLogPayload(body) {
   } = body;
 
   if (typeof anonymousId !== 'string' || !ANON_ID_PATTERN.test(anonymousId)) {
-    return { error: 'anonymousId must be an opaque alphanumeric ID (8-128 chars).' };
+    return { error: 'anonymousId must be an opaque alphanumeric ID (4-128 chars).' };
   }
 
   if (typeof exerciseId !== 'string' || !exerciseId.trim() || exerciseId.length > 120) {

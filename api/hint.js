@@ -7,11 +7,30 @@ import {
   validateHintOutput,
 } from './_lib/hintGuardrails.js';
 import { checkHintRateLimit } from './_lib/rateLimit.js';
+import { getSupabaseConfig, supabaseRequest } from './_lib/supabase.js';
 
 const OPENAI_ENDPOINT = 'https://api.openai.com/v1/chat/completions';
 const DEFAULT_MODEL = 'gpt-4o-mini';
 const MAX_OUTPUT_TOKENS = 150;
-const ANON_ID_PATTERN = /^[a-zA-Z0-9_-]{8,128}$/;
+const ANON_ID_PATTERN = /^[a-zA-Z0-9_-]{4,128}$/;
+
+async function recordHintTelemetry({ exerciseId, hintLevel, retried, fallbackUsed }) {
+  if (!getSupabaseConfig()) return;
+  try {
+    await supabaseRequest('/rest/v1/hint_telemetry', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: {
+        exercise_id: exerciseId,
+        hint_level: hintLevel,
+        retried,
+        fallback_used: fallbackUsed,
+      },
+    });
+  } catch {
+    // Never fail a hint request if telemetry storage errors
+  }
+}
 
 function readJsonBody(req) {
   if (!req.body) return {};
@@ -61,7 +80,7 @@ function validateInput(body) {
   }
 
   if (typeof anonymousSessionId !== 'string' || !ANON_ID_PATTERN.test(anonymousSessionId)) {
-    return { error: 'anonymousSessionId must be an opaque alphanumeric ID (8-128 chars).' };
+    return { error: 'anonymousSessionId must be an opaque alphanumeric ID (4-128 chars).' };
   }
 
   const normalizedAnswer =
@@ -192,6 +211,12 @@ export default async function handler(req, res) {
       : { ok: false, reasons: ['invalid_json'] };
 
     if (firstCheck.ok) {
+      await recordHintTelemetry({
+        exerciseId,
+        hintLevel: firstParsed.level,
+        retried: false,
+        fallbackUsed: false,
+      });
       return res.status(200).json({
         level: firstParsed.level,
         message: firstParsed.message,
@@ -213,6 +238,12 @@ export default async function handler(req, res) {
       : { ok: false, reasons: ['invalid_json'] };
 
     if (secondCheck.ok) {
+      await recordHintTelemetry({
+        exerciseId,
+        hintLevel: secondParsed.level,
+        retried: true,
+        fallbackUsed: false,
+      });
       return res.status(200).json({
         level: secondParsed.level,
         message: secondParsed.message,
@@ -221,6 +252,12 @@ export default async function handler(req, res) {
     }
 
     // Both attempts failed guardrails — return fixed safe fallback
+    await recordHintTelemetry({
+      exerciseId,
+      hintLevel,
+      retried: true,
+      fallbackUsed: true,
+    });
     return res.status(200).json({
       level: hintLevel,
       message: FALLBACK_MESSAGE,

@@ -45,7 +45,8 @@ src/
 │   ├── Callout.jsx            # warning | tip | brain-teaser | do-this
 │   ├── CodePanel.jsx          # Dark code block with line numbers
 │   ├── NarratorVoice.jsx      # Head First narrator bubble
-│   └── ExerciseCard.jsx       # Shared exercise wrapper (hints + solution)
+│   ├── ExerciseCard.jsx       # Shared exercise wrapper (static + AI hints)
+│   └── ParticipantAuthBar.jsx # Anonymous participant code login/logout modal
 ├── exercises/
 │   ├── SpotTheBug.jsx         # Click-the-buggy-line exercise
 │   ├── FillInBlank.jsx        # Inline input blanks in code
@@ -69,25 +70,28 @@ src/
 │   ├── topic4.js              # T4 Dynamic app exercise content
 │   └── topic5.js              # T5 concept + quiz content
 ├── hooks/
-│   ├── useProgress.js         # localStorage progress (pls-progress-v2)
-│   ├── useResearchConsent.js  # Opt-in consent + opaque anonymous ID
+│   ├── useProgress.js         # localStorage + participant progress sync
+│   ├── useResearchConsent.js  # Opt-in consent + participant/anonymous ID
+│   ├── useParticipantSession.js # Participant code + PIN auth state
 │   └── useExerciseAttempt.js  # Attempt count, hint level & logging hook
 └── utils/
     ├── exercisePrompt.js      # Numbered visible prompt formatter for AI hints
     └── researchLog.js         # Consent-gated /api/log + /api/hint helpers
 
 api/
-├── hint.js                    # Vercel POST /api/hint (OpenAI + guardrails + rate limit)
+├── auth.js                    # Vercel POST /api/auth (participant code + PIN)
+├── hint.js                    # Vercel POST /api/hint (OpenAI + guardrails + telemetry)
 ├── log.js                     # Vercel POST /api/log (consent-gated Supabase insert)
 └── _lib/
     ├── exerciseAnswers.js     # Server-side exercise secret token index
     ├── hintGuardrails.js      # System prompt + second-layer validator + fallback
+    ├── participantAuth.js     # Participant code validation, scrypt PIN & HMAC tokens
     ├── rateLimit.js           # 10 req/hr per anonymous ID limiter
     └── supabase.js            # Server-side Supabase REST client
 
 supabase/
 ├── README.md                  # Supabase project account & setup notes
-└── schema.sql                 # attempt_logs + hint_rate_limits tables & RPC
+└── schema.sql                 # attempt_logs, hint_rate_limits, participants & hint_telemetry
 ```
 
 ## AI Hint & Anonymous Research Logging (Vercel + OpenAI + Supabase)

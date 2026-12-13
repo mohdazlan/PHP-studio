@@ -1,7 +1,11 @@
-import { useState, useCallback } from 'react';
-
-const CONSENT_KEY = 'pls-research-consent-v1';
-const ANON_ID_KEY = 'pls-anon-id-v1';
+import { useState, useEffect, useCallback } from 'react';
+import {
+  CONSENT_KEY,
+  ANON_ID_KEY,
+  SESSION_EVENT,
+  getParticipantSession,
+  syncParticipantState,
+} from './useParticipantSession.js';
 
 function generateOpaqueId() {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -13,9 +17,14 @@ function generateOpaqueId() {
 }
 
 export function getAnonymousSessionId() {
+  const session = getParticipantSession();
+  if (session?.participantCode) {
+    return session.participantCode;
+  }
+
   try {
     let id = localStorage.getItem(ANON_ID_KEY);
-    if (!id || !/^[a-zA-Z0-9_-]{8,128}$/.test(id)) {
+    if (!id || !/^[a-zA-Z0-9_-]{4,128}$/.test(id)) {
       id = generateOpaqueId();
       localStorage.setItem(ANON_ID_KEY, id);
     }
@@ -44,6 +53,22 @@ export function useResearchConsent() {
     hasResearchConsent() ? getAnonymousSessionId() : null
   );
 
+  useEffect(() => {
+    function handleSync() {
+      const active = hasResearchConsent();
+      setConsentState(active);
+      setAnonymousId(active ? getAnonymousSessionId() : null);
+    }
+    if (typeof window !== 'undefined') {
+      window.addEventListener(SESSION_EVENT, handleSync);
+      window.addEventListener('storage', handleSync);
+      return () => {
+        window.removeEventListener(SESSION_EVENT, handleSync);
+        window.removeEventListener('storage', handleSync);
+      };
+    }
+  }, []);
+
   const setConsent = useCallback((nextValue) => {
     const enabled = Boolean(nextValue);
     try {
@@ -53,6 +78,7 @@ export function useResearchConsent() {
     }
     setConsentState(enabled);
     setAnonymousId(enabled ? getAnonymousSessionId() : null);
+    syncParticipantState({ consent: enabled });
   }, []);
 
   return { consent, setConsent, anonymousId };

@@ -7,7 +7,7 @@ create extension if not exists pgcrypto;
 -- 1. Anonymous exercise attempt logs (consent-gated in client and /api/log)
 create table if not exists public.attempt_logs (
   id uuid primary key default gen_random_uuid(),
-  anonymous_id text not null check (anonymous_id ~ '^[a-zA-Z0-9_-]{8,128}$'),
+  anonymous_id text not null check (anonymous_id ~ '^[a-zA-Z0-9_-]{4,128}$'),
   exercise_id text not null check (char_length(exercise_id) between 1 and 120),
   attempt_number integer not null check (attempt_number >= 1),
   correct boolean not null,
@@ -27,12 +27,53 @@ grant insert on table public.attempt_logs to service_role;
 
 -- 2. Hourly rate-limit state for POST /api/hint (10 requests / anonymous_id / hour)
 create table if not exists public.hint_rate_limits (
-  anonymous_id text primary key check (anonymous_id ~ '^[a-zA-Z0-9_-]{8,128}$'),
+  anonymous_id text primary key check (anonymous_id ~ '^[a-zA-Z0-9_-]{4,128}$'),
   window_start timestamptz not null default now(),
   request_count integer not null default 0 check (request_count >= 0)
 );
 
 alter table public.hint_rate_limits enable row level security;
+grant select, insert, update on table public.hint_rate_limits to service_role;
+
+-- 3. Pseudonymous participant accounts (participant code + hashed PIN, zero PII)
+create table if not exists public.participants (
+  participant_code text primary key check (participant_code ~ '^[A-Za-z0-9_-]{4,32}$'),
+  pin_hash text not null,
+  consent boolean not null default false,
+  progress jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.participants enable row level security;
+grant select, insert, update on table public.participants to service_role;
+
+-- 4. Non-PII AI guardrail telemetry (no student text, no participant ID)
+create table if not exists public.hint_telemetry (
+  id uuid primary key default gen_random_uuid(),
+  exercise_id text not null check (char_length(exercise_id) between 1 and 120),
+  hint_level integer not null check (hint_level between 1 and 3),
+  retried boolean not null default false,
+  fallback_used boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_hint_telemetry_time
+  on public.hint_telemetry (created_at desc);
+
+alter table public.hint_telemetry enable row level security;
+grant insert on table public.hint_telemetry to service_role;
+
+-- Ensure existing deployments accept 4-character participant codes as anonymous_id
+alter table public.attempt_logs drop constraint if exists attempt_logs_anonymous_id_check;
+alter table public.attempt_logs
+  add constraint attempt_logs_anonymous_id_check
+  check (anonymous_id ~ '^[a-zA-Z0-9_-]{4,128}$');
+
+alter table public.hint_rate_limits drop constraint if exists hint_rate_limits_anonymous_id_check;
+alter table public.hint_rate_limits
+  add constraint hint_rate_limits_anonymous_id_check
+  check (anonymous_id ~ '^[a-zA-Z0-9_-]{4,128}$');
 
 -- Atomic fixed-window rate-limit check & increment
 create or replace function public.consume_hint_rate_limit(

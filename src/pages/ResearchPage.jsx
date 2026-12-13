@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { forms } from '../forms';
 import { useResearchConsent } from '../hooks/useResearchConsent';
+import { useParticipantSession } from '../hooks/useParticipantSession';
 
 const UNAVAILABLE = 'Form link is not available yet. Please ask your lecturer.';
 
@@ -18,6 +19,7 @@ function FormLink({ formKey, label }) {
 export default function ResearchPage() {
   const [confirmed, setConfirmed] = useState(false);
   const { consent, setConsent, anonymousId } = useResearchConsent();
+  const { session } = useParticipantSession();
 
   return (
     <div className="research-page">
@@ -57,13 +59,16 @@ export default function ResearchPage() {
         </label>
         {consent ? (
           <p className="hint" role="status">
-            ✓ Consent active (anonymous ID: <code>{anonymousId}</code>). You
-            can untick this at any time to stop logging.
+            ✓ Consent active (anonymous ID: <code>{anonymousId}</code>
+            {session ? ' — synced to your participant code' : ''}). You can
+            untick this at any time to stop logging.
           </p>
         ) : (
           <p className="small" role="status">
             Logging is currently off. Nothing is recorded unless you tick the
             consent box above.
+            {!session &&
+              ' Use Participant Login in the top bar if you want to sync your participant code across devices.'}
           </p>
         )}
       </div>

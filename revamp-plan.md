@@ -552,3 +552,12 @@ src/
 - `src/exercises/SpotTheBug.jsx`, `FillInBlank.jsx`, `CodeMagnets.jsx`, `BeTheInterpreter.jsx` — wired `useExerciseAttempt`, `latestAnswer`, and `formatExercisePrompt`
 - `src/pages/ExerciseLessonPage.jsx` — passes deterministic `exerciseId` (`${topicId}/${lessonSlug}/${exIdx}`), `lessonTopic`, and `key={exerciseId}`
 - Verified live Vercel deployment (`https://php-studio.vercel.app`) via `npm run test:live`, plus `npm test` (13/13 passing) and `npm run build` (55 modules, 0 errors)
+
+### AH-7 — Pseudonymous Participant-Code Auth & Guardrail Telemetry (TECHON 2027)
+**Status:** `[x] done`
+**Completed notes:**
+- `supabase/schema.sql` & `supabase/README.md` — added `participants` (`participant_code`, `pin_hash`, `consent`, `progress`) and non-PII `hint_telemetry` (`exercise_id`, `hint_level`, `retried`, `fallback_used`), plus relaxed `anonymous_id` length check to `{4,128}` to support short blind participant codes (`P101`, `KOP-01`)
+- `api/_lib/participantAuth.js` & `api/auth.js` — `POST /api/auth` (`register`, `login`, `save_state`) with `scrypt` salted PIN hashing, HMAC session tokens, progress merging, and explicit rejection of matric IDs (`20DIT...`) and numeric IDs
+- `api/hint.js` — records non-PII guardrail telemetry (`retried`, `fallback_used`) to `hint_telemetry` when Supabase is configured
+- `src/hooks/useParticipantSession.js`, `useProgress.js`, `useResearchConsent.js`, `src/components/ParticipantAuthBar.jsx`, `Layout.jsx`, `ResearchPage.jsx` — participant code sign-in/register/logout modal with cross-device progress sync, clean shared-PC logout reset, and voluntary guest mode preserved
+- `tests/participantAuth.test.mjs` — verified matric-ID rejection, PIN hashing, HMAC tokens, and `/api/auth` flows; `npm test` (16/16 passing) and `npm run build` (57 modules, 0 errors) passed after final edits
