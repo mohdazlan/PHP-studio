@@ -1,0 +1,49 @@
+.modular-warmup {
+  padding: clamp(16px, 3vw, 28px);
+  margin: 24px 0 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.modular-warmup h2, .modular-warmup h3 { margin: 0 0 8px; }
+.modular-warmup p { margin: 8px 0 16px; }
+.warmup-layout, .warmup-files { display: grid; gap: 12px; }
+.warmup-layout { grid-template-columns: minmax(155px, 1fr) minmax(0, 2fr); }
+.warmup-tree, .warmup-code, .warmup-files > div, .warmup-browser {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.warmup-tree, .warmup-code, .warmup-files > div { padding: 14px; }
+.warmup-tree { background: var(--surface-raised); font-family: monospace; }
+.warmup-branches {
+  margin: 6px 0 0 6px;
+  padding-left: 12px;
+  border-left: 2px solid #cbc7bf;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+.warmup-branches small { font: 13px var(--font-body); color: var(--text-muted); }
+.modular-warmup button {
+  padding: 5px 10px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+}
+.modular-warmup button[aria-pressed="true"] { background: var(--brand); color: white; border-color: var(--brand); }
+.warmup-code { background: #222329; color: #f1f2f8; min-width: 0; }
+.warmup-code strong, .warmup-files strong { display: block; margin-bottom: 8px; }
+.warmup-code pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+.warmup-files { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 24px; }
+.warmup-files > div { background: #fff8e8; overflow-wrap: anywhere; }
+.warmup-cases { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.warmup-browser { overflow: hidden; }
+.warmup-address { background: #edece8; padding: 6px 14px; font-size: 13px; }
+.warmup-screen, .warmup-empty { padding: 12px 16px; }
+.warmup-screen strong { font-family: var(--font-serif); font-size: 22px; }
+.warmup-screen p { margin: 4px 0; }
+.warmup-caption { font-weight: 600; }
+@media (max-width: 680px) {
+  .warmup-layout, .warmup-files { grid-template-columns: minmax(0, 1fr); }
+}

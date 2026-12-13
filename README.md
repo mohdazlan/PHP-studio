@@ -149,3 +149,7 @@ Exercise data lives in `src/data/topic*.js`. See `src/data/schema.md` for the da
 - All exercise scenarios reference the **Student Management System portal** (students, courses, marks, GPA, enrolment status)
 
 The modular coding workshop starter lives in `labs/marks-workshop/`. After editing its files, rebuild the student download from the repository root with `(cd labs && zip -FS -X -r ../public/labs/marks-workshop.zip marks-workshop -x "*/.*")`.
+
+## Teaching approach
+
+Design new PHP lessons for students with average prior experience who learn best through pictures. Start with a labelled diagram, a small hard-coded example and its visible output. Introduce one change at a time before asking students to apply the idea in a practical lab.

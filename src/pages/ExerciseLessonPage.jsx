@@ -4,6 +4,7 @@ import { curriculum } from '../data/curriculum';
 import { useProgress } from '../hooks/useProgress';
 import NarratorVoice from '../components/NarratorVoice';
 import Callout from '../components/Callout';
+import ModularWarmup from '../components/ModularWarmup';
 import SessionExplainer from '../components/SessionExplainer';
 import { SpotTheBug, FillInBlank, CodeMagnets, BeTheInterpreter } from '../exercises';
 
@@ -84,6 +85,8 @@ export default function ExerciseLessonPage() {
       )}
 
       {topicId === '2' && lessonSlug === 'sessions-and-cookies' && <SessionExplainer />}
+
+      {topicId === '2' && lessonSlug === 'modular-coding-and-reusability' && <ModularWarmup />}
 
       {lessonData.lab && (
         <section aria-labelledby="workshop-plan">
