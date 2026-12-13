@@ -9,7 +9,23 @@ Covers all five course topics (Weeks 1–14) with four exercise types: Spot the 
 ## Quick start
 
 ```bash
-npm install
+git clone https://github.com/mohdazlan/PHP-studio.git
+cd PHP-studio
+npm ci
+```
+
+From the repository root, run the unit tests and check the public production deployment:
+
+```bash
+npm test
+npm run test:live -- https://php-studio.vercel.app
+```
+
+The unit tests run locally. The live test uses the deployment's credentials to request a hint, verify the consent gate, and insert one synthetic `smoke_verify_*` row into Supabase.
+
+### Local development
+
+```bash
 npm run dev        # http://localhost:5173
 npm run build      # Production build → dist/
 npm run preview    # Preview production build
@@ -77,6 +93,7 @@ supabase/
 1. Sign in to Supabase (`mhdazlan.abaziz.dev@gmail.com`) and run `supabase/schema.sql` in the SQL Editor (see `supabase/README.md`).
 2. Copy `.env.example` values into Vercel Environment Variables (`OPENAI_API_KEY`, `OPENAI_MODEL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`).
 3. Nothing is logged to `attempt_logs` unless the student explicitly ticks the consent checkbox on `/research`. Names and student IDs are never collected or logged.
+4. Run unit tests (`npm test`) or verify your live Vercel + OpenAI + Supabase deployment (`npm run test:live -- https://your-app.vercel.app`).
 
 ## Routes
 
