@@ -561,3 +561,4 @@ src/
 - `api/hint.js` — records non-PII guardrail telemetry (`retried`, `fallback_used`) to `hint_telemetry` when Supabase is configured
 - `src/hooks/useParticipantSession.js`, `useProgress.js`, `useResearchConsent.js`, `src/components/ParticipantAuthBar.jsx`, `Layout.jsx`, `ResearchPage.jsx` — participant code sign-in/register/logout modal with cross-device progress sync, clean shared-PC logout reset, and voluntary guest mode preserved
 - `tests/participantAuth.test.mjs` — verified matric-ID rejection, PIN hashing, HMAC tokens, and `/api/auth` flows; `npm test` (16/16 passing) and `npm run build` (57 modules, 0 errors) passed after final edits
+- `user-guide.md` created for students and lecturer; `README.md` and `research/pilot-materials.md` updated to link the guide and Participant Code workflow

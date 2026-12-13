@@ -80,6 +80,11 @@ export const curriculum = [
         lessonType: 'exercise',
       },
       {
+        slug: 'modular-coding-and-reusability',
+        title: 'Modular Coding & Reusability',
+        lessonType: 'exercise',
+      },
+      {
         slug: 'sessions-and-cookies',
         title: 'Sessions & Cookies',
         lessonType: 'exercise',

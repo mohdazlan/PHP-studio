@@ -35,5 +35,5 @@ export default function LessonPage() {
   if (lesson.lessonType === 'concept') {
     return <ConceptLessonPage />;
   }
-  return <ExerciseLessonPage />;
+  return <ExerciseLessonPage key={`${topicId}/${lessonSlug}`} />;
 }

@@ -43,6 +43,7 @@ export default function FillInBlank({ exercise, exerciseId, lessonTopic, onCompl
       return next;
     });
     setResults(null); // reset feedback on edit
+    setSubmitted(false);
   }
 
   function handleSubmit() {
@@ -89,6 +90,7 @@ export default function FillInBlank({ exercise, exerciseId, lessonTopic, onCompl
                     }
                   }}
                   aria-label={`Blank ${idx + 1}`}
+                  placeholder="type here"
                   autoComplete="off"
                   spellCheck={false}
                   size={Math.max(blanks[idx]?.length + 2 || 8, 6)}

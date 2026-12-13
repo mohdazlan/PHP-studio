@@ -10,6 +10,8 @@
  *  5. secure-coding             — XSS (htmlspecialchars), SQLi risk identification
  */
 
+import { modularCoding } from './modularCoding.js';
+
 export const topic2 = {
   id: '2',
   lessons: {
@@ -100,7 +102,7 @@ export const topic2 = {
           filename: 'hello.php',
           template: [
             '<?php',
-            '___ $name = "Student";',
+            '___ = "Student";',
             '___ "Hello, " . $name . "!";',
           ],
           blanks: ['$name', 'echo'],
@@ -480,7 +482,7 @@ export const topic2 = {
           filename: 'process.php',
           template: [
             '<?php',
-            'if (___($ POST["name"])) {',
+            'if (___($_POST["name"])) {',
             '    $name = $_POST___"name"___;',
             '    echo "Registered: " . $name;',
             '}',
@@ -525,6 +527,8 @@ export const topic2 = {
     },
 
     // ── Lesson 7 ──────────────────────────────────────────
+    [modularCoding.slug]: modularCoding,
+
     'sessions-and-cookies': {
       slug: 'sessions-and-cookies',
       title: 'Sessions & Cookies',

@@ -96,6 +96,8 @@ supabase/
 
 ## AI Hint & Anonymous Research Logging (Vercel + OpenAI + Supabase)
 
+See [user-guide.md](user-guide.md) for full student & lecturer instructions (Participant Code login/logout, AI Tutor usage, and Supabase analytics queries).
+
 1. Sign in to Supabase (`mhdazlan.abaziz.dev@gmail.com`) and run `supabase/schema.sql` in the SQL Editor (see `supabase/README.md`).
 2. Copy `.env.example` values into Vercel Environment Variables (`OPENAI_API_KEY`, `OPENAI_MODEL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`).
 3. Nothing is logged to `attempt_logs` unless the student explicitly ticks the consent checkbox on `/research`. Names and student IDs are never collected or logged.
@@ -129,8 +131,9 @@ supabase/
 | 3 | `functions` | Functions, Arguments & Return Values |
 | 4 | `arrays` | Arrays — Numeric, Associative & Multidimensional |
 | 5 | `forms-and-superglobals` | Forms & Superglobals |
-| 6 | `sessions-and-cookies` | Sessions & Cookies |
-| 7 | `secure-coding` | Secure Coding Practices |
+| 6 | `modular-coding-and-reusability` | Modular Coding & Reusability (60-minute XAMPP workshop) |
+| 7 | `sessions-and-cookies` | Sessions & Cookies |
+| 8 | `secure-coding` | Secure Coding Practices |
 
 > Lessons 3 & 4 (`functions`, `arrays`) were added 2026-12-11 with full SMS-themed exercises. All Topic 2.0 examples use Student Management System context (students, marks, GPA, enrolment).
 
@@ -144,3 +147,5 @@ Exercise data lives in `src/data/topic*.js`. See `src/data/schema.md` for the da
 - Database exercises use `mysqli_*` functions only
 - Variable names: `$snake_case`; function names: `snake_case()`; file/folder names: `lowercase-with-hyphens`
 - All exercise scenarios reference the **Student Management System portal** (students, courses, marks, GPA, enrolment status)
+
+The modular coding workshop starter lives in `labs/marks-workshop/`. After editing its files, rebuild the student download from the repository root with `(cd labs && zip -FS -X -r ../public/labs/marks-workshop.zip marks-workshop -x "*/.*")`.

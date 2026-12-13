@@ -51,6 +51,8 @@ Groups of 2–3 demonstrate and explain a correction. Rate each dimension 0 (not
 
 ## Pilot procedure
 
+See `user-guide.md` for step-by-step instructions on Participant Code login/logout (`Participant Login`), the `/research` logging consent gate, AI Tutor hints, and Supabase export queries.
+
 1. Secure institutional approvals and review consent, participant code method, storage, access and retention. Keep research participation separate from grades.
 2. Allow enough time for pre-test, lesson and local XAMPP work; timings are estimates until tested. Collect pre-test before lesson only from consenting participants. Other students use the equivalent access path.
 3. Administer the different post-test under comparable conditions, then invite anonymous feedback separately. Hold group demonstrations and record group-level rubric notes for consenting participants according to the approved protocol.

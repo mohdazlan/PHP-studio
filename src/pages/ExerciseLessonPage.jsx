@@ -51,15 +51,11 @@ export default function ExerciseLessonPage() {
   const complete = isComplete(topicId, lessonSlug);
 
   function handleExerciseComplete(exIdx) {
-    setCompletedExercises((prev) => {
-      const next = new Set(prev);
-      next.add(exIdx);
-      // Mark lesson complete when all exercises done
-      if (lessonData && next.size >= lessonData.exercises.length) {
-        markComplete(topicId, lessonSlug);
-      }
-      return next;
-    });
+    const next = new Set(completedExercises).add(exIdx);
+    setCompletedExercises(next);
+    if (!lessonData.lab && next.size === lessonData.exercises.length) {
+      markComplete(topicId, lessonSlug);
+    }
   }
 
   if (!lessonData) {
@@ -88,6 +84,18 @@ export default function ExerciseLessonPage() {
       )}
 
       {topicId === '2' && lessonSlug === 'sessions-and-cookies' && <SessionExplainer />}
+
+      {lessonData.lab && (
+        <section aria-labelledby="workshop-plan">
+          <h2 id="workshop-plan">60-minute XAMPP repair lab</h2>
+          <a className="button primary" href={lessonData.lab.download} download>Download the starter lab (.zip)</a>
+          <ol>
+            {lessonData.lab.phases.map(([heading, task]) => (
+              <li key={heading}><strong>{heading}</strong><p>{task}</p></li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       {/* Optional concept callouts before exercises */}
       {lessonData.concepts?.map((concept, i) => (
@@ -120,11 +128,23 @@ export default function ExerciseLessonPage() {
       })}
 
       {/* Progress indicator */}
-      {lessonData.exercises?.length > 0 && (
+      {lessonData.exercises?.length > 0 && !(lessonData.lab && complete) && (
         <p style={{ fontSize: '13px', color: 'var(--text-faint)', marginTop: '8px' }}>
           {completedExercises.size}/{lessonData.exercises.length} exercises completed
           {complete && ' ✓'}
         </p>
+      )}
+
+      {lessonData.lab && (
+        <section aria-labelledby="lab-check">
+          <h2 id="lab-check">Record your lab check</h2>
+          <p>After practice, confirm that you ran the boundary checks on both pages and demonstrated the repaired module and optional announcement. This records your own confirmation.</p>
+          <button className="button primary"
+            disabled={complete || completedExercises.size < lessonData.exercises.length}
+            onClick={() => markComplete(topicId, lessonSlug)}>
+            {complete ? 'Workshop completed' : 'I verified the repair in XAMPP'}
+          </button>
+        </section>
       )}
 
       {/* Nav */}
