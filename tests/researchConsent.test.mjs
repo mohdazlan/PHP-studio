@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 import { getAnonymousSessionId, hasResearchConsent } from '../src/hooks/useResearchConsent.js';
 import { logExerciseAttempt } from '../src/utils/researchLog.js';
+import { formatExercisePrompt } from '../src/utils/exercisePrompt.js';
 
 function createMemoryStorage() {
   const store = new Map();
@@ -68,4 +69,30 @@ test('logExerciseAttempt sends nothing until research consent is ticked', async 
     globalThis.localStorage = originalStorage;
     globalThis.fetch = originalFetch;
   }
+});
+
+test('formatExercisePrompt includes numbered code without leaking hidden answers', () => {
+  const stb = formatExercisePrompt({
+    type: 'spot-the-bug',
+    title: 'The Missing Semicolon',
+    instructions: 'Click the buggy line.',
+    filename: 'workshop.php',
+    lines: ['<?php', '$workshop = "Web Development 101"', 'echo $workshop;'],
+    bugLine: 2,
+    solution: 'SECRET_SOLUTION_TEXT',
+  });
+  assert.match(stb, /2: \$workshop = "Web Development 101"/);
+  assert.doesNotMatch(stb, /SECRET_SOLUTION_TEXT/);
+
+  const fib = formatExercisePrompt({
+    type: 'fill-in-blank',
+    title: 'Connect DB',
+    instructions: 'Fill blanks.',
+    template: ['$conn = ___("localhost");'],
+    blanks: ['mysqli_connect'],
+    solution: 'SECRET_FIB_SOLUTION',
+  });
+  assert.match(fib, /1: \$conn = \[BLANK_1\]\("localhost"\);/);
+  assert.doesNotMatch(fib, /mysqli_connect/);
+  assert.doesNotMatch(fib, /SECRET_FIB_SOLUTION/);
 });

@@ -534,3 +534,21 @@ src/
 - `src/utils/researchLog.js` — consent-gated `logExerciseAttempt()` (exits early with no request if consent is not ticked) and `requestAiHint()` client helper (ready for exercise component integration in the next phase)
 - `src/pages/ResearchPage.jsx` & `src/style.css` — added explicit consent checkbox card on `/research`; exercise components (`src/exercises/*.jsx` and `ExerciseCard.jsx`) intentionally left untouched in this phase
 - Verified `npm run build` (52 modules, 0 errors) and mocked API/guardrail checks (code-block rejection, hidden-token rejection, >3 sentence rejection, single retry, fallback message, 10/hr rate limit, consent gate 403, PII rejection 400)
+
+### AH-5 — Unit Tests & Live Deployment Smoke Check
+**Status:** `[x] done`
+**Completed notes:**
+- `tests/hintGuardrails.test.mjs`, `tests/apiHandlers.test.mjs`, `tests/researchConsent.test.mjs` — 12 Node unit tests (`npm test`) covering exercise secret indexing, prompt data wrapping, code-block/hidden-answer/sentence-count guardrails, retry + fallback, 10 req/hr rate limit, consent gate (`403`), PII rejection (`400`), and client consent gating
+- Fixed `exerciseAnswers.js` (`be-the-interpreter` no longer pulls visible prompt tokens from `explanation`) and `researchLog.js` (explicit `.js` import for Node ESM compatibility)
+- `scripts/verify-live.mjs` (`npm run test:live`) — end-to-end smoke test against a deployed Vercel URL or `.env.local` for live OpenAI + Supabase verification
+- `npm test` (12/12 passing) & `npm run build` (52 modules, 0 errors) verified after final edits
+
+### AH-6 — Exercise Component AI Hint UI & Attempt Logging Integration
+**Status:** `[x] done`
+**Completed notes:**
+- `src/hooks/useExerciseAttempt.js` — shared attempt counter, highest AI hint level (`0`–`3`), and `helpBeforeFirstAttempt` tracker calling `logExerciseAttempt()`
+- `src/utils/exercisePrompt.js` — formats visible exercise instructions and numbered code lines/templates/scaffolds for `/api/hint` without exposing solutions or hidden answers
+- `src/components/ExerciseCard.jsx` & `src/style.css` — added progressive `🤖 Ask AI Tutor (Level 1/3 → 3/3)` button, hint cards with hourly remaining counter, and error banner
+- `src/exercises/SpotTheBug.jsx`, `FillInBlank.jsx`, `CodeMagnets.jsx`, `BeTheInterpreter.jsx` — wired `useExerciseAttempt`, `latestAnswer`, and `formatExercisePrompt`
+- `src/pages/ExerciseLessonPage.jsx` — passes deterministic `exerciseId` (`${topicId}/${lessonSlug}/${exIdx}`), `lessonTopic`, and `key={exerciseId}`
+- Verified live Vercel deployment (`https://php-studio.vercel.app`) via `npm run test:live`, plus `npm test` (13/13 passing) and `npm run build` (55 modules, 0 errors)

@@ -70,8 +70,10 @@ src/
 │   └── topic5.js              # T5 concept + quiz content
 ├── hooks/
 │   ├── useProgress.js         # localStorage progress (pls-progress-v2)
-│   └── useResearchConsent.js  # Opt-in consent + opaque anonymous ID
+│   ├── useResearchConsent.js  # Opt-in consent + opaque anonymous ID
+│   └── useExerciseAttempt.js  # Attempt count, hint level & logging hook
 └── utils/
+    ├── exercisePrompt.js      # Numbered visible prompt formatter for AI hints
     └── researchLog.js         # Consent-gated /api/log + /api/hint helpers
 
 api/

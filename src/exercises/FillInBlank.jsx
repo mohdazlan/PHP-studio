@@ -1,5 +1,7 @@
 import React, { useState, useRef } from 'react';
 import ExerciseCard from '../components/ExerciseCard';
+import { useExerciseAttempt } from '../hooks/useExerciseAttempt';
+import { formatExercisePrompt } from '../utils/exercisePrompt';
 
 /**
  * FillInBlank
@@ -9,7 +11,7 @@ import ExerciseCard from '../components/ExerciseCard';
  * Renders a code block where ___ placeholders become <input> fields.
  * On submit, each blank is compared (trimmed, case-sensitive) to its answer.
  */
-export default function FillInBlank({ exercise, onComplete }) {
+export default function FillInBlank({ exercise, exerciseId, lessonTopic, onComplete }) {
   const { title, instructions, filename, template, blanks, hints, solution } = exercise;
 
   // Count how many blanks appear across all template lines
@@ -18,6 +20,7 @@ export default function FillInBlank({ exercise, onComplete }) {
   const [submitted, setSubmitted] = useState(false);
   const [results, setResults] = useState(null); // null | bool[]
   const inputRefs = useRef([]);
+  const { attemptCount, recordHintUsed, recordAttempt } = useExerciseAttempt({ exerciseId });
 
   // Split a template line into segments: strings and blank markers
   function parseLine(line, blankOffset) {
@@ -46,9 +49,11 @@ export default function FillInBlank({ exercise, onComplete }) {
     const res = blanks.map((answer, i) =>
       values[i].trim() === answer.trim()
     );
+    const allOk = res.every(Boolean);
     setResults(res);
     setSubmitted(true);
-    if (res.every(Boolean)) onComplete?.();
+    recordAttempt({ correct: allOk });
+    if (allOk) onComplete?.();
   }
 
   function renderTemplate() {
@@ -97,6 +102,9 @@ export default function FillInBlank({ exercise, onComplete }) {
   }
 
   const allCorrect = results && results.every(Boolean);
+  const latestAnswer = values.some((v) => v.trim())
+    ? values.map((v, i) => `Blank ${i + 1}: ${v.trim() || '(empty)'}`).join('; ')
+    : '';
 
   return (
     <ExerciseCard
@@ -105,6 +113,12 @@ export default function FillInBlank({ exercise, onComplete }) {
       instructions={instructions || 'Complete the missing parts of the code.'}
       hints={hints}
       solution={allCorrect ? solution : undefined}
+      exerciseId={exerciseId}
+      lessonTopic={lessonTopic}
+      exercisePrompt={formatExercisePrompt(exercise)}
+      latestAnswer={latestAnswer}
+      attemptCount={attemptCount}
+      onAiHintUsed={recordHintUsed}
     >
       <div className="code-panel">
         <div className="code-panel-header">

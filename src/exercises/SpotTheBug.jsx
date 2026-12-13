@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import ExerciseCard from '../components/ExerciseCard';
+import { useExerciseAttempt } from '../hooks/useExerciseAttempt';
+import { formatExercisePrompt } from '../utils/exercisePrompt';
 
 /**
  * SpotTheBug
@@ -10,15 +12,18 @@ import ExerciseCard from '../components/ExerciseCard';
  * - Correct → green flash, solution hint shown, onComplete fired
  * - Wrong   → red flash (shake), try again
  */
-export default function SpotTheBug({ exercise, onComplete }) {
+export default function SpotTheBug({ exercise, exerciseId, lessonTopic, onComplete }) {
   const { title, instructions, filename, lines, bugLine, hints, solution } = exercise;
   const [selected, setSelected] = useState(null);
   const [resolved, setResolved] = useState(false);
+  const { attemptCount, recordHintUsed, recordAttempt } = useExerciseAttempt({ exerciseId });
 
   function handleLineClick(lineNum) {
     if (resolved) return;
+    const isCorrect = lineNum === bugLine;
     setSelected(lineNum);
-    if (lineNum === bugLine) {
+    recordAttempt({ correct: isCorrect });
+    if (isCorrect) {
       setResolved(true);
       onComplete?.();
     }
@@ -31,6 +36,10 @@ export default function SpotTheBug({ exercise, onComplete }) {
     return 'code-line stb-line';
   }
 
+  const latestAnswer = selected
+    ? `Selected line ${selected}: ${lines[selected - 1] || ''}`
+    : '';
+
   return (
     <ExerciseCard
       type="spot-the-bug"
@@ -38,6 +47,12 @@ export default function SpotTheBug({ exercise, onComplete }) {
       instructions={instructions || 'Click on the line that contains the bug.'}
       hints={hints}
       solution={resolved ? solution : undefined}
+      exerciseId={exerciseId}
+      lessonTopic={lessonTopic}
+      exercisePrompt={formatExercisePrompt(exercise)}
+      latestAnswer={latestAnswer}
+      attemptCount={attemptCount}
+      onAiHintUsed={recordHintUsed}
     >
       <div className="code-panel">
         <div className="code-panel-header">

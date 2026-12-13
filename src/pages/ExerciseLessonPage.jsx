@@ -107,10 +107,13 @@ export default function ExerciseLessonPage() {
       {lessonData.exercises?.map((exercise, exIdx) => {
         const Component = EXERCISE_COMPONENTS[exercise.type];
         if (!Component) return null;
+        const exerciseId = exercise.id || `${topicId}/${lessonSlug}/${exIdx}`;
         return (
           <Component
-            key={exIdx}
+            key={exerciseId}
             exercise={exercise}
+            exerciseId={exerciseId}
+            lessonTopic={lessonData.title || lesson.title}
             onComplete={() => handleExerciseComplete(exIdx)}
           />
         );

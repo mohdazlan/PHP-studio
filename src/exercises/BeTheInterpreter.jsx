@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import ExerciseCard from '../components/ExerciseCard';
 import CodePanel from '../components/CodePanel';
+import { useExerciseAttempt } from '../hooks/useExerciseAttempt';
+import { formatExercisePrompt } from '../utils/exercisePrompt';
 
 /**
  * BeTheInterpreter
@@ -14,16 +16,18 @@ function normalise(str) {
   return str.trim().replace(/\r\n/g, '\n').replace(/[ \t]+/g, ' ');
 }
 
-export default function BeTheInterpreter({ exercise, onComplete }) {
+export default function BeTheInterpreter({ exercise, exerciseId, lessonTopic, onComplete }) {
   const { title, instructions, filename, lines, answer, hints, explanation } = exercise;
   const [value, setValue] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [correct, setCorrect] = useState(null);
+  const { attemptCount, recordHintUsed, recordAttempt } = useExerciseAttempt({ exerciseId });
 
   function handleSubmit() {
     const isCorrect = normalise(value) === normalise(answer);
     setCorrect(isCorrect);
     setSubmitted(true);
+    recordAttempt({ correct: isCorrect });
     if (isCorrect) onComplete?.();
   }
 
@@ -43,6 +47,12 @@ export default function BeTheInterpreter({ exercise, onComplete }) {
       }
       hints={hints}
       solution={correct ? explanation : undefined}
+      exerciseId={exerciseId}
+      lessonTopic={lessonTopic}
+      exercisePrompt={formatExercisePrompt(exercise)}
+      latestAnswer={value}
+      attemptCount={attemptCount}
+      onAiHintUsed={recordHintUsed}
     >
       <CodePanel filename={filename || 'predict.php'} lines={lines} />
 

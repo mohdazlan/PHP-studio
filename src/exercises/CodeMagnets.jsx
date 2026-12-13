@@ -1,5 +1,7 @@
 import React, { useState, useRef } from 'react';
 import ExerciseCard from '../components/ExerciseCard';
+import { useExerciseAttempt } from '../hooks/useExerciseAttempt';
+import { formatExercisePrompt } from '../utils/exercisePrompt';
 
 /**
  * CodeMagnets
@@ -10,8 +12,9 @@ import ExerciseCard from '../components/ExerciseCard';
  * State is managed atomically: a single applyDrop() function updates
  * both poolTokens and slotValues together to avoid stale-state bugs.
  */
-export default function CodeMagnets({ exercise, onComplete }) {
+export default function CodeMagnets({ exercise, exerciseId, lessonTopic, onComplete }) {
   const { title, instructions, filename, scaffold, slots, pool, hints, solution } = exercise;
+  const { attemptCount, recordHintUsed, recordAttempt } = useExerciseAttempt({ exerciseId });
 
   function shuffleArray(arr) {
     const a = [...arr];
@@ -145,9 +148,11 @@ export default function CodeMagnets({ exercise, onComplete }) {
   // ── Check ─────────────────────────────────────────────────
   function handleCheck() {
     const res = slots.map((correct, i) => slotValues[i] === correct);
+    const allOk = res.every(Boolean);
     setResults(res);
     setChecked(true);
-    if (res.every(Boolean)) onComplete?.();
+    recordAttempt({ correct: allOk });
+    if (allOk) onComplete?.();
   }
 
   function handleReset() {
@@ -216,6 +221,9 @@ export default function CodeMagnets({ exercise, onComplete }) {
 
   const allFilled = slotValues.every((v) => v !== null);
   const allCorrect = checked && results && results.every(Boolean);
+  const latestAnswer = slotValues.some((v) => v !== null)
+    ? slotValues.map((v, i) => `Slot ${i + 1}: ${v ?? '(empty)'}`).join('; ')
+    : '';
 
   return (
     <ExerciseCard
@@ -224,6 +232,12 @@ export default function CodeMagnets({ exercise, onComplete }) {
       instructions={instructions || 'Drag each code token into the correct slot.'}
       hints={hints}
       solution={allCorrect ? solution : undefined}
+      exerciseId={exerciseId}
+      lessonTopic={lessonTopic}
+      exercisePrompt={formatExercisePrompt(exercise)}
+      latestAnswer={latestAnswer}
+      attemptCount={attemptCount}
+      onAiHintUsed={recordHintUsed}
     >
       {/* Token pool */}
       <div
