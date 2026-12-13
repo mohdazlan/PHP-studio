@@ -85,10 +85,9 @@ function extractExerciseSecrets(exercise) {
 
   if (exercise.type === 'be-the-interpreter') {
     if (exercise.answer !== undefined && exercise.answer !== null) {
-      hiddenStrings.add(String(exercise.answer).trim());
-    }
-    if (exercise.explanation) {
-      for (const tok of extractCodeTokens(exercise.explanation)) {
+      const answerStr = String(exercise.answer).trim();
+      hiddenStrings.add(answerStr);
+      for (const tok of extractCodeTokens(answerStr)) {
         keyTokens.add(tok);
       }
     }

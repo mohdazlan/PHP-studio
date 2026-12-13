@@ -1,4 +1,4 @@
-import { getAnonymousSessionId, hasResearchConsent } from '../hooks/useResearchConsent';
+import { getAnonymousSessionId, hasResearchConsent } from '../hooks/useResearchConsent.js';
 
 /**
  * Send an anonymous exercise attempt record to POST /api/log.
