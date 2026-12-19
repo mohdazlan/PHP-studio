@@ -7,6 +7,7 @@ import Callout from '../components/Callout';
 import ModularWarmup from '../components/ModularWarmup';
 import SessionGame from '../components/SessionGame';
 import SessionExplainer from '../components/SessionExplainer';
+import { ArrayPractice, LoopPractice } from '../components/ClassroomPractice';
 import { SpotTheBug, FillInBlank, CodeMagnets, BeTheInterpreter } from '../exercises';
 
 // Lazy-load exercise topic data
@@ -114,6 +115,9 @@ export default function ExerciseLessonPage() {
           ))}
         </Callout>
       ))}
+
+      {topicId === '2' && lessonSlug === 'control-flow-functions' && <LoopPractice />}
+      {topicId === '2' && lessonSlug === 'arrays' && <ArrayPractice />}
 
       {/* Exercises */}
       {lessonData.exercises?.map((exercise, exIdx) => {

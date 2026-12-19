@@ -624,6 +624,23 @@ main {
 /* ── Lesson page (placeholder) ───────────────────────────── */
 .lesson-page { max-width: var(--content-max); }
 
+.practice-section {
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+  padding-top: 24px;
+}
+.practice-task, .workbook-task { margin: 20px 0; }
+.practice-task h4, .workbook-task p { margin: 0 0 6px; }
+.practice-check {
+  margin: 12px 0 20px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border-left: 3px solid var(--brand);
+}
+.practice-check summary { cursor: pointer; font-weight: 600; }
+.practice-check p, .practice-check ul { margin: 8px 0 0; }
+.workbook-help { margin-top: 12px; }
+
 /* ── Research page ───────────────────────────────────────── */
 .research-page { max-width: 680px; }
 .research-card { margin-bottom: 24px; }

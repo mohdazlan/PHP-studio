@@ -94,6 +94,11 @@ export default function Sidebar() {
                         </li>
                       );
                     })}
+                    {topic.id === '2' && (
+                      <li><NavLink className="nav" to="/topic/2/latihan-workbook" onClick={() => setMobileOpen(false)}>
+                        Latihan workbook
+                      </NavLink></li>
+                    )}
                   </ul>
                 )}
               </div>

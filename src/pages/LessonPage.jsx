@@ -3,6 +3,7 @@ import { useParams, Navigate } from 'react-router-dom';
 import { curriculum } from '../data/curriculum';
 import ConceptLessonPage from './ConceptLessonPage';
 import ExerciseLessonPage from './ExerciseLessonPage';
+import LatihanWorkbookPage from './LatihanWorkbookPage';
 import { useProgress } from '../hooks/useProgress';
 
 /**
@@ -16,6 +17,7 @@ export default function LessonPage() {
 
   const topic = curriculum.find((t) => t.id === topicId);
   if (!topic) return <Navigate to="/" replace />;
+  if (topicId === '2' && lessonSlug === 'latihan-workbook') return <LatihanWorkbookPage />;
 
   const lessonIdx = topic.lessons.findIndex((l) => l.slug === lessonSlug);
   if (lessonIdx === -1) return <Navigate to={`/topic/${topicId}`} replace />;
