@@ -8,7 +8,7 @@ import Callout from '../components/Callout';
 import ModularWarmup from '../components/ModularWarmup';
 import SessionGame from '../components/SessionGame';
 import SessionExplainer from '../components/SessionExplainer';
-import { ArrayPractice, LoopPractice } from '../components/ClassroomPractice';
+import { ArrayAnimations, ArrayPractice, LoopPractice } from '../components/ClassroomPractice';
 import { SpotTheBug, FillInBlank, CodeMagnets, BeTheInterpreter } from '../exercises';
 
 // Lazy-load exercise topic data
@@ -79,6 +79,8 @@ export default function ExerciseLessonPage() {
         TOPIC {topic.number} · LESSON {String(lessonIdx + 1).padStart(2, '0')}
       </div>
       <h1>{lessonData.title || lesson.title}</h1>
+
+      {topicId === '2' && lessonSlug === 'arrays' && <ArrayAnimations />}
 
       {/* Narrator intro */}
       {lessonData.narrator && (

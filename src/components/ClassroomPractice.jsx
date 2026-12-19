@@ -1,5 +1,7 @@
 import { InlineText } from '../components/LessonText';
 import React from 'react';
+import KenduriTrace from './KenduriTrace';
+import ArrayVisual from './ArrayVisual';
 import CodePanel from './CodePanel';
 
 const loopTasks = [
@@ -63,6 +65,30 @@ export function LoopPractice() {
       <h3>Apply it to class marks</h3>
       <p>Store Ali 78, Siti 85, Ah Meng 62, Kumar 45, Aina 91 and Farid 55 under their names. Visit each name and mark, show LULUS for 50 or above and GAGAL otherwise, then report the average and highest scorer.</p>
       <Check>Six students average 69.33. Kumar is the only student below 50. Aina has the highest mark. Explain which variable accumulated the marks and which held just one mark.</Check>
+    </section>
+  );
+}
+
+export function ArrayAnimations() {
+  React.useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }, []);
+  return (
+    <section className="practice-section">
+      <h2>Array loop animations</h2>
+      <nav aria-label="Jump to an array animation" className="guest-controls">
+        <a href="#indexed-array">Indexed</a>
+        <a href="#associative-array">Associative</a>
+        <a href="#multidimensional-array">Multidimensional</a>
+      </nav>
+      <KenduriTrace />
+      <ArrayVisual id="associative-array" title="Associative array · Kedai runcit stock" src="/visuals/foreach-stok.html">
+        Choose Langkah to move one step, or Main to play. Follow beras into <code>$barang</code> and 12 into <code>$baki</code>. Before the second round, predict both variable values and the line that will appear. Use Ulang to replay.
+      </ArrayVisual>
+      <ArrayVisual id="multidimensional-array" title="Multidimensional array · Student results" src="/visuals/foreach-results.html">
+        In the stock example each key led to one number. Here each student name leads to a whole row of marks. Select Next step to lift the current row, follow one subject and watch the output grow. After Aiman’s Web mark, predict which variable changes and which keeps its value.
+      </ArrayVisual>
     </section>
   );
 }

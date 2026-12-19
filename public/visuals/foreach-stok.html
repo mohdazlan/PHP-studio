@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>foreach: $stok as $barang => $baki</title>
+<meta name="claude:search" content="Interactive 3D animation that teaches the PHP foreach loop with key and value using a kedai runcit stock shelf. Labels and numbers fly along arrows into the variables $barang and $baki, one round at a time, with play, step and reset controls. Also known as a foreach visualiser or PHP loop explainer.">
+<style>
+:root{--bg:#f6f3ec;--fg:#1d1b16;--card:#fff;--line:#d9d2c3;--acc:#c96a12;--mut:#6b6558;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150f;--fg:#f2eee4;--card:#221f17;--line:#3a352a;--acc:#f0a04b;--mut:#a39c8a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17150f;--fg:#f2eee4;--card:#221f17;--line:#3a352a;--acc:#f0a04b;--mut:#a39c8a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:14px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;position:relative}
+#lnk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;display:none}
+#lp{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:7 5;animation:fl .8s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-12}}
+#h-def.hl{background:transparent;color:inherit;box-shadow:0 0 0 2px var(--acc)}
+#stage{width:100%;aspect-ratio:16/10;border-radius:12px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+@media (max-width:820px){#stage{aspect-ratio:4/3}}
+#stage canvas{display:block;width:100%;height:100%}
+pre{margin:0;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-x:auto}
+.hl{background:var(--acc);color:#fff;border-radius:4px;padding:0 3px}
+#cap{min-height:92px;margin-top:10px}
+#rnd{font-weight:700;color:var(--acc)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.chip{border-radius:6px;padding:2px 8px;color:#fff;font-weight:600}
+.k{background:#d98a1c}.v{background:#2582c4}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:8px 14px;cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+label{font-size:13px;color:var(--mut)}
+#code{background:#20222f;color:#dbe2ff} #code .hl{background:#964508;color:white}
+</style>
+</head>
+<body>
+<main>
+<h1>foreach: <code>$stok as $barang => $baki</code></h1>
+<p class="sub">Tonton bagaimana satu baris dalam senarai dipecahkan kepada dua pembolehubah.</p>
+<div class="grid">
+  <div id="stage"></div>
+  <div>
+    <div class="card" id="code"><pre>&lt;?php
+<span id="h-def"><span id="h-stok2">$stok</span> = ['beras' =&gt; 12, 'gula' =&gt; 30, 'minyak' =&gt; 8];</span>
+
+foreach (<span id="h-stok">$stok</span> <span id="h-as">as</span> <span id="h-barang">$barang</span> =&gt; <span id="h-baki">$baki</span>) {
+    <span id="h-echo">echo "$barang: $baki unit&lt;br&gt;";</span>
+}</pre><svg id="lnk"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--acc)"/></marker></defs><path id="lp" marker-end="url(#ah)"/></svg></div>
+    <div class="card" id="cap"><div id="rnd"></div><div id="txt"></div></div>
+    <div class="legend"><span class="chip k">kunci (label) → $barang</span><span class="chip v">nilai (stok) → $baki</span></div>
+    <div class="btns">
+      <button class="p" id="bPlay">Main</button><button id="bStep">Langkah ▶</button><button id="bReset">Ulang</button>
+      <label>Laju <input id="spd" type="range" min="0.5" max="2" step="0.25" value="1"></label>
+    </div>
+  </div>
+</div>
+</main>
+<script src="./three.r128.min.js"></script>
+<script>
+(function(){
+var T=THREE, stage=document.getElementById('stage');
+var rows=[['beras',12],['gula',30],['minyak',8]], RY=[1.8,0,-1.8];
+var renderer;
+try{renderer=new T.WebGLRenderer({antialias:true,alpha:true});}catch(e){stage.innerHTML='<p style="padding:16px">Jejak tanpa 3D: beras → 12 unit, gula → 30 unit, minyak → 8 unit. Pada setiap pusingan, nama disalin ke $barang dan nombor ke $baki.</p>';document.querySelector('.btns').hidden=true;document.querySelector('.btns').style.display='none';return;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.appendChild(renderer.domElement);
+var scene=new T.Scene(), cam=new T.PerspectiveCamera(45,1.6,0.1,100);
+scene.add(new T.AmbientLight(0xffffff,0.75));
+var dl=new T.DirectionalLight(0xffffff,0.7);dl.position.set(4,8,10);scene.add(dl);
+
+function rr(x,w,h,r){x.beginPath();x.moveTo(r,0);x.arcTo(w,0,w,h,r);x.arcTo(w,h,0,h,r);x.arcTo(0,h,0,0,r);x.arcTo(0,0,w,0,r);x.closePath();}
+function tex(txt,bg,fg,w,h,fs){var c=document.createElement('canvas');c.width=w||256;c.height=h||128;var x=c.getContext('2d');
+  if(bg){x.fillStyle=bg;rr(x,c.width,c.height,22);x.fill();}
+  x.fillStyle=fg||'#fff';x.font='bold '+(fs||64)+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';
+  x.fillText(txt,c.width/2,c.height/2+4);return new T.CanvasTexture(c);}
+function plane(w,h,t){var m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,transparent:true}));return m;}
+function sprite(t,w,h){var s=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true}));s.scale.set(w,h,1);return s;}
+function box(w,h,d,col,op){return new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:col,transparent:op<1,opacity:op,roughness:.7}));}
+
+var KC='#d98a1c',VC='#2582c4',keyT=[],valT=[],plates=[];
+var lab=sprite(tex('$stok','#5b4a2e','#fff',256,96,56),3,1.1);lab.position.set(-3.8,3.5,0);scene.add(lab);
+rows.forEach(function(r,i){
+  var y=RY[i];
+  var shelf=box(8.6,0.14,1,0x8b5a2b,1);shelf.position.set(-3.5,y-0.62,0);scene.add(shelf);
+  keyT[i]=tex(r[0],KC,'#fff',256,128,60);valT[i]=tex(String(r[1]),VC,'#fff',256,128,72);
+  var kp=box(2.3,0.95,0.25,0xd98a1c,1);kp.position.set(-6.2,y,0);scene.add(kp);
+  var kf=plane(2.1,0.8,keyT[i]);kf.position.set(-6.2,y,0.14);scene.add(kf);
+  var ar=new T.ArrowHelper(new T.Vector3(1,0,0),new T.Vector3(-4.8,y,0.2),1.5,0xe5c100,0.5,0.35);scene.add(ar);
+  var eq=sprite(tex('=>',null,'#e5c100',128,64,54),1,0.5);eq.position.set(-4.05,y+0.5,0.2);scene.add(eq);
+  var vp=box(1.4,0.95,0.25,0x2582c4,1);vp.position.set(-2.3,y,0);scene.add(vp);
+  var vf=plane(1.3,0.8,valT[i]);vf.position.set(-2.3,y,0.14);scene.add(vf);
+  for(var k=0;k<r[1];k++){var c=box(0.13,0.13,0.13,0x7aa7c7,1);c.position.set(-1.35+(k%10)*0.16,y-0.5+Math.floor(k/10)*0.16+0.07,0);scene.add(c);}
+  plates.push({kp:kp,vp:vp,eq:eq,ar:ar});
+});
+var hl=new T.Mesh(new T.PlaneGeometry(9,1.5),new T.MeshBasicMaterial({color:0xffe066,transparent:true,opacity:.28}));hl.position.z=-0.3;hl.visible=false;hl.position.x=-3.5;scene.add(hl);
+var ptr=new T.Mesh(new T.ConeGeometry(0.35,0.9,16),new T.MeshStandardMaterial({color:0xe5483c}));ptr.rotation.z=-Math.PI/2;ptr.position.set(-8.3,3.2,0.3);scene.add(ptr);
+
+function bin(y,name){var b=box(2.6,1.3,0.9,0xbfd6e6,0.28);b.position.set(5.2,y,0);scene.add(b);
+  b.add(new T.LineSegments(new T.EdgesGeometry(b.geometry),new T.LineBasicMaterial({color:0x6a8aa5})));
+  var l=sprite(tex(name,'#33475b','#fff',256,80,50),2.2,0.7);l.position.set(5.2,y+1.05,0.5);scene.add(l);return b;}
+var BP=new T.Vector3(5.2,2.3,0.6),VP=new T.Vector3(5.2,0.4,0.6);bin(2.3,'$barang');bin(0.4,'$baki');
+var sc=document.createElement('canvas');sc.width=640;sc.height=260;var sx=sc.getContext('2d'),st=new T.CanvasTexture(sc);
+var scr=new T.Mesh(new T.PlaneGeometry(6,2.44),new T.MeshBasicMaterial({map:st}));scr.position.set(5.2,-2.2,0);scene.add(scr);
+var out=[];
+function drawScr(){sx.fillStyle='#0d1a12';sx.fillRect(0,0,640,260);sx.fillStyle='#6b8f78';sx.font='20px monospace';sx.fillText('Output di pelayar:',16,30);
+  sx.fillStyle='#7dff9b';sx.font='bold 34px monospace';out.forEach(function(l,i){sx.fillText(l,16,85+i*52);});st.needsUpdate=true;}
+
+var kChip=sprite(keyT[0],2,1),vChip=sprite(valT[0],1.6,0.8);kChip.visible=vChip.visible=false;scene.add(kChip,vChip);
+var kA=new T.ArrowHelper(new T.Vector3(1,0,0),new T.Vector3(),1,0xd98a1c,0.5,0.35),vA=new T.ArrowHelper(new T.Vector3(1,0,0),new T.Vector3(),1,0x2582c4,0.5,0.35);
+kA.visible=vA.visible=false;scene.add(kA,vA);
+
+function ease(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;}
+function fly(chip,arrow,from,to,p){var e=ease(p);chip.position.lerpVectors(from,to,e);chip.position.y+=Math.sin(Math.PI*e)*1.1;chip.position.z=0.6;chip.visible=true;
+  var d=chip.position.clone().sub(from),L=d.length();if(L>0.6){arrow.visible=true;arrow.position.copy(from);arrow.setDirection(d.normalize());arrow.setLength(L,0.5,0.3);}}
+function glow(i,on){plates[i].kp.material.emissive=new T.Color(on?0x664400:0);plates[i].vp.material.emissive=new T.Color(on?0x113355:0);}
+
+var steps=[],ptrY=3.2;
+steps.push({d:.6,cap:'Baris ini mencipta <b>$stok</b>: satu senarai (rak) berlabel. Setiap baris ada <b>kunci</b> (label) di kiri anak panah <b>=&gt;</b> dan <b>nilai</b> (stok) di kanan. Tekan <b>Main</b> atau <b>Langkah</b>.',hl:['def'],rnd:'Sedia',
+  on:function(){hl.visible=true;hl.position.y=0;hl.scale.y=3.3;},f:function(){}});
+steps.push({d:2.2,cap:'<b>$stok</b> dalam foreach ialah <b>senarai yang sama</b> dengan baris di atas, iaitu seluruh rak ini. foreach akan membaca rak ini baris demi baris.',hl:['stok','def'],rnd:'Sambungan',
+  on:function(){hl.visible=true;hl.position.y=0;hl.scale.y=3.3;},
+  f:function(p){var s=1+0.2*Math.sin(p*Math.PI*4);lab.scale.set(3*s,1.1*s,1);hl.material.opacity=.2+.12*Math.sin(p*Math.PI*6);}});
+rows.forEach(function(r,i){
+  var kf=new T.Vector3(-6.2,RY[i],0.6),vf=new T.Vector3(-2.3,RY[i],0.6),n='Pusingan '+(i+1)+' / 3';
+  steps.push({d:1,rnd:n,hl:['stok','def'],cap:'foreach ambil <b>SATU baris</b> sahaja daripada $stok. Pencari bergerak ke baris <b>'+r[0]+'</b>.',
+    on:function(){hl.visible=true;hl.scale.y=1;hl.material.opacity=.28;lab.scale.set(3,1.1,1);hl.position.y=RY[i];glow(i,true);ptr.userData.from=ptrY;},
+    f:function(p){ptr.position.y=ptrY+(RY[i]-ptrY)*ease(p);if(p>=1)ptrY=RY[i];var s=1+0.15*Math.sin(p*Math.PI);plates[i].eq.scale.set(s,s*.5,1);}});
+  steps.push({d:1.4,rnd:n,hl:['as','barang'],cap:'<b>as $barang</b>: kunci “<b>'+r[0]+'</b>” (di kiri =&gt;) terbang ke dalam bekas <b>$barang</b>.',
+    on:function(){kChip.material.map=keyT[i];kChip.material.needsUpdate=true;},
+    f:function(p){fly(kChip,kA,kf,BP,p);}});
+  steps.push({d:1.4,rnd:n,hl:['baki'],cap:'<b>=&gt; $baki</b>: anak panah menunjuk ke nilai. Nombor <b>'+r[1]+'</b> (di kanan =&gt;) terbang ke dalam bekas <b>$baki</b>.',
+    on:function(){vChip.material.map=valT[i];vChip.material.needsUpdate=true;},
+    f:function(p){fly(vChip,vA,vf,VP,p);}});
+  steps.push({d:1,rnd:n,hl:['echo'],cap:'Sekarang $barang = “'+r[0]+'” dan $baki = '+r[1]+'. <b>echo</b> papar: <b>'+r[0]+': '+r[1]+' unit</b>.',
+    on:function(){out.push(r[0]+': '+r[1]+' unit');drawScr();},f:function(){}});
+  steps.push({d:.8,rnd:n,hl:[],cap:'Siap satu pusingan. Nilai pembolehubah kekal sehingga foreach memberikan pasangan seterusnya.',
+    on:function(){kChip.visible=vChip.visible=kA.visible=vA.visible=false;glow(i,false);hl.visible=false;},f:function(){}});
+});
+steps.push({d:.6,rnd:'Selesai',hl:[],cap:'Senarai sudah habis, jadi foreach <b>berhenti sendiri</b>. Kita tidak perlu mengira berapa kali pun.',f:function(){},last:true});
+
+var idx=0,p=0,playing=false,once=false,entered=-1,spd=1,names=['def','stok','as','barang','baki','echo'];
+function drawLink(on){var s=document.getElementById('lnk');if(!on){s.style.display='none';return;}s.style.display='block';
+  var cr=document.getElementById('code').getBoundingClientRect(),a=document.getElementById('h-stok').getBoundingClientRect(),b=document.getElementById('h-stok2').getBoundingClientRect();
+  var sx=a.left+a.width/2-cr.left,sy=a.top-cr.top,ex=b.left+b.width/2-cr.left,ey=b.bottom-cr.top,mx=Math.min(sx,ex)-30;
+  document.getElementById('lp').setAttribute('d','M'+sx+','+sy+' C'+mx+','+sy+' '+mx+','+ey+' '+ex+','+(ey+3));}
+function setHL(a){names.forEach(function(n){document.getElementById('h-'+n).className=a.indexOf(n)>=0?'hl':'';});
+  var d=a.indexOf('def')>=0;document.getElementById('h-stok2').className=d?'hl':'';drawLink(d&&a.indexOf('stok')>=0);}
+addEventListener('resize',function(){setHL(steps[idx].hl);});
+function enter(){var s=steps[idx];entered=idx;document.getElementById('txt').innerHTML=s.cap;document.getElementById('rnd').textContent=s.rnd;setHL(s.hl);if(s.on)s.on();}
+function reset(){idx=0;p=0;playing=false;once=false;entered=-1;out=[];drawScr();ptrY=3.2;ptr.position.y=3.2;hl.visible=false;
+  kChip.visible=vChip.visible=kA.visible=vA.visible=false;rows.forEach(function(r,i){glow(i,false);});bPlay.textContent='Main';enter();}
+var bPlay=document.getElementById('bPlay');
+bPlay.onclick=function(){if(idx>=steps.length-1&&p>=1){reset();}playing=!playing;once=false;bPlay.textContent=playing?'Jeda':'Main';};
+document.getElementById('bStep').onclick=function(){if(idx>=steps.length-1&&p>=1){reset();}playing=true;once=true;bPlay.textContent='Main';};
+document.getElementById('bReset').onclick=reset;
+document.getElementById('spd').oninput=function(e){spd=+e.target.value;};
+
+function size(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  var hw=9.8;cam.position.z=Math.max(14,hw/(Math.tan(T.MathUtils.degToRad(22.5))*cam.aspect));cam.position.y=0.4;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(stage);size();
+drawScr();enter();
+
+var last=performance.now();
+function loop(now){var dt=Math.min((now-last)/1000,0.1);last=now;
+  if(playing){var s=steps[idx];p+=dt*spd/s.d;if(p>=1){p=1;s.f(1);
+      if(s.last){playing=false;bPlay.textContent='Ulang';}
+      else{idx++;p=0;enter();if(once){playing=false;once=false;bPlay.textContent='Main';}}}
+    else steps[idx].f(p);}
+  var t=now/1000;cam.position.x=Math.sin(t*0.4)*0.8;cam.lookAt(0,0,0);
+  plates.forEach(function(o,i){if(!hl.visible||Math.abs(hl.position.y-RY[i])>.1)o.eq.scale.set(1,.5,1);});
+  renderer.render(scene,cam);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
