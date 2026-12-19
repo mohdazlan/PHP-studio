@@ -1,0 +1,14 @@
+.warung-trace fieldset { width: fit-content; margin: 0 0 16px; border: 1px solid var(--border); border-radius: 6px; }
+.warung-trace label { display: inline-block; padding: 4px 12px 6px 0; cursor: pointer; }
+.warung-stations { display: grid; grid-template-columns: repeat(3,1fr); text-align: center; padding: 10px 0; background: #374638; color: white; border-radius: 8px 8px 0 0; }
+.warung-track { background: #ede6d7; padding: 10px 0; margin-bottom: 14px; border-radius: 0 0 8px 8px; }
+.warung-parcel { width: 33.333%; display: grid; place-items: center; text-align: center; transform: translateX(var(--to)); }
+.warung-parcel span { background: #fff7dd; border: 1px solid #99895f; border-radius: 6px; padding: 4px 8px; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .warung-parcel { animation: warung-handoff .8s ease-in-out; }
+  @keyframes warung-handoff { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }
+}
+.warung-values { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(220px,100%),1fr)); gap: 8px; }
+.warung-values > div { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px; overflow-wrap: anywhere; }
+.warung-values strong, .warung-values samp { display: block; }
+.warung-values samp { white-space: pre-wrap; }

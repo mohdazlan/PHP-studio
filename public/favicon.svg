@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>PHP Learning Studio</title>
+  <rect width="64" height="64" rx="9" fill="#141317"/>
+  <!-- A cut-paper P with a slanted stem and a single vermilion full stop. -->
+  <path fill="#fff6e5" fill-rule="evenodd" d="M16 10h29l9 9-4 15-12 8H25l-4 12H7l10-34-5-1zm15 11-3 10h10l4-3 2-7z"/>
+  <path fill="#f34838" d="m38 43 15-4-5 15H34z"/>
+</svg>

@@ -1,0 +1,90 @@
+.bmi-trace {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(12px, 2vw, 22px);
+}
+.bmi-toolbar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.bmi-toolbar select { font: inherit; padding: 5px; border-radius: 4px; margin-left: 4px; }
+.bmi-toolbar strong { margin-left: auto; color: var(--brand-dark); }
+.bmi-source {
+  display: grid;
+  align-content: center;
+  min-height: 92px;
+  gap: 5px;
+  padding: 12px 16px;
+  color: #e4e9ff;
+  background: #20222f;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.bmi-source small { font-weight: 600; color: #bdc6e0; }
+.bmi-source code, .bmi-source samp { font-size: 15px; white-space: pre-wrap; }
+.bmi-screen { background: #15372e; color: #f0fff8; }
+.bmi-screen small { color: #abdac4; }
+.bmi-path {
+  --ink: #194f87;
+  --tint: #e6f2ff;
+  --start: -28px;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  gap: 8px;
+}
+.bmi-up { --ink: #106040; --tint: #e2f6eb; --start: 28px; }
+.bmi-direction { font-weight: 700; font-size: 14px; flex-shrink: 0; }
+.bmi-arrow {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  padding: 28px 0;
+  background: linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+.bmi-arrow::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 7px);
+  border: 7px solid transparent;
+  border-bottom: 0;
+  border-top: 10px solid currentColor;
+}
+.bmi-up .bmi-arrow::after { top: 0; bottom: auto; transform: rotate(180deg); }
+.bmi-arrow samp {
+  display: inline-block;
+  border: 1px solid currentColor;
+  color: var(--ink);
+  background: var(--tint);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  padding: 4px 8px;
+  border-radius: 6px;
+  max-width: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bmi-arrow samp { animation: bmi-travel 1s ease-out; }
+  .bmi-path[data-playing="true"] .bmi-arrow::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: bmi-pulse 1.7s linear infinite;
+  }
+  .bmi-up[data-playing="true"] .bmi-arrow::before { animation-direction: reverse; }
+  .bmi-arrow samp { position: relative; }
+  @keyframes bmi-pulse { from { top: 0; } to { top: calc(100% - 10px); } }
+  @keyframes bmi-travel {
+    from { transform: translateY(var(--start)); }
+    to { transform: translateY(0); }
+  }
+}
+.bmi-trace p { margin: 14px 0 0; }
+@media (max-width: 500px) {
+  .bmi-trace .guest-controls { display: grid; grid-template-columns: 1fr 1fr; }
+  .bmi-trace .button { justify-content: center; padding-inline: 6px; }
+  .bmi-toolbar { font-size: 14px; gap: 6px; }
+}

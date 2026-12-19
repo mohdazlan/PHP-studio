@@ -5,6 +5,7 @@ import { curriculum } from '../data/curriculum';
 import { useProgress } from '../hooks/useProgress';
 import NarratorVoice from '../components/NarratorVoice';
 import Callout from '../components/Callout';
+import { ClinicWorkshop, TeaOrder } from '../components/FunctionsWorkshop';
 import ModularWarmup from '../components/ModularWarmup';
 import SessionGame from '../components/SessionGame';
 import SessionExplainer from '../components/SessionExplainer';
@@ -105,6 +106,8 @@ export default function ExerciseLessonPage() {
         </section>
       )}
 
+      {topicId === '2' && lessonSlug === 'functions' && <TeaOrder />}
+
       {/* Optional concept callouts before exercises */}
       {lessonData.concepts?.map((concept, i) => (
         <Callout key={i} type={concept.calloutType}>
@@ -117,6 +120,8 @@ export default function ExerciseLessonPage() {
 
       {topicId === '2' && lessonSlug === 'control-flow-functions' && <LoopPractice />}
       {topicId === '2' && lessonSlug === 'arrays' && <ArrayPractice />}
+
+      {topicId === '2' && lessonSlug === 'functions' && <ClinicWorkshop />}
 
       {/* Exercises */}
       {lessonData.exercises?.map((exercise, exIdx) => {
