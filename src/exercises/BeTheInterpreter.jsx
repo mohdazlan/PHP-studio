@@ -1,3 +1,4 @@
+import { InlineText } from '../components/LessonText';
 import React, { useState } from 'react';
 import ExerciseCard from '../components/ExerciseCard';
 import CodePanel from '../components/CodePanel';
@@ -94,7 +95,7 @@ export default function BeTheInterpreter({ exercise, exerciseId, lessonTopic, on
 
       {submitted && correct && explanation && (
         <div className="solution-box" style={{ marginTop: 12 }}>
-          {explanation}
+          <InlineText>{explanation}</InlineText>
         </div>
       )}
     </ExerciseCard>

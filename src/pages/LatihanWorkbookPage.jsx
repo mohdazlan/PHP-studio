@@ -1,3 +1,4 @@
+import { InlineText } from '../components/LessonText';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { lessonMap } from '../data/curriculum';
@@ -58,7 +59,7 @@ export default function LatihanWorkbookPage() {
             {tasks.map((task) => (
               <li key={task.page} className="workbook-task">
                 <h3><a href={workbook + '#page=' + task.page}>{task.title}</a></h3>
-                <p>{task.check}</p>
+                <p><InlineText>{task.check}</InlineText></p>
                 <Link to={'/topic/2/' + task.lesson}>Review {lessonMap['2/' + task.lesson].title}</Link>
               </li>
             ))}

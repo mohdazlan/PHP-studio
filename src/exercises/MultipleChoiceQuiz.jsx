@@ -1,3 +1,4 @@
+import { InlineText } from '../components/LessonText';
 import React, { useState } from 'react';
 
 /**
@@ -32,7 +33,7 @@ export default function MultipleChoiceQuiz({ questions = [], onComplete }) {
           <div key={qIdx} className="quiz-question">
             <p className="quiz-question-text">
               <span style={{ color: 'var(--brand)', fontWeight: 700 }}>Q{qIdx + 1}. </span>
-              {q.question}
+              <InlineText>{q.question}</InlineText>
             </p>
             <div className="quiz-choices" role="group" aria-label={`Question ${qIdx + 1} choices`}>
               {q.choices.map((choice, cIdx) => {
@@ -52,13 +53,13 @@ export default function MultipleChoiceQuiz({ questions = [], onComplete }) {
                     <span style={{ fontWeight: 600, minWidth: '20px' }}>
                       {String.fromCharCode(65 + cIdx)}.
                     </span>
-                    {choice}
+                    <InlineText>{choice}</InlineText>
                   </button>
                 );
               })}
             </div>
             {done && q.explanation && (
-              <div className="quiz-explanation">{q.explanation}</div>
+              <div className="quiz-explanation"><InlineText>{q.explanation}</InlineText></div>
             )}
           </div>
         );

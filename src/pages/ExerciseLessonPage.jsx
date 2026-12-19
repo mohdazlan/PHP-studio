@@ -1,3 +1,4 @@
+import LessonText, { InlineText } from '../components/LessonText';
 import React from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { curriculum } from '../data/curriculum';
@@ -82,7 +83,7 @@ export default function ExerciseLessonPage() {
       {/* Narrator intro */}
       {lessonData.narrator && (
         <NarratorVoice name={lessonData.narrator.name} emoji={lessonData.narrator.emoji}>
-          <p>{lessonData.narrator.text}</p>
+          <p><InlineText>{lessonData.narrator.text}</InlineText></p>
         </NarratorVoice>
       )}
 
@@ -108,11 +109,7 @@ export default function ExerciseLessonPage() {
           {concept.heading && (
             <p style={{ fontWeight: 700, marginBottom: '6px' }}>{concept.heading}</p>
           )}
-          {concept.body.split('\n').map((line, li) => (
-            <p key={li} style={{ marginBottom: li < concept.body.split('\n').length - 1 ? '4px' : 0 }}>
-              {line}
-            </p>
-          ))}
+          <LessonText>{concept.body}</LessonText>
         </Callout>
       ))}
 

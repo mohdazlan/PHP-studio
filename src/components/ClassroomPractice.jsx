@@ -1,3 +1,4 @@
+import { InlineText } from '../components/LessonText';
 import React from 'react';
 import CodePanel from './CodePanel';
 
@@ -44,7 +45,7 @@ const arrayTasks = [
 ];
 
 function Check({ children }) {
-  return <details className="practice-check"><summary>Check your result</summary><p>{children}</p></details>;
+  return <details className="practice-check"><summary>Check your result</summary><p><InlineText>{children}</InlineText></p></details>;
 }
 
 export function LoopPractice() {
@@ -54,7 +55,7 @@ export function LoopPractice() {
       <p>How many lines of PHP would you need to welcome 500 guests? For each example, predict on paper, run the code in a local PHP file, then explain the first round and the stopping rule.</p>
       {loopTasks.map(({ heading, prompt, code, check }) => (
         <div className="practice-task" key={heading}>
-          <h3>{heading}</h3><p>{prompt}</p>
+          <h3>{heading}</h3><p><InlineText>{prompt}</InlineText></p>
           <CodePanel filename="loops.php" lines={code.split('\n')} />
           <Check>{check}</Check>
         </div>
@@ -81,7 +82,7 @@ export function ArrayPractice() {
       <p>Draw the list or table you need. Name the key you would use for one lookup and explain your choice before writing the PHP.</p>
       {arrayTasks.map(([title, prompt, check]) => (
         <div key={title} className="practice-task">
-          <h4>{title}</h4><p>{prompt}</p><Check>{check}</Check>
+          <h4>{title}</h4><p><InlineText>{prompt}</InlineText></p><Check>{check}</Check>
         </div>
       ))}
       <details className="practice-check">

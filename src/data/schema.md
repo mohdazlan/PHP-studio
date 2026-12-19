@@ -137,3 +137,11 @@ All exercise data objects live in `src/data/topic*.js` and are passed as a singl
   explanation: 'MVC separates an application into Model (data), View (UI), and Controller (logic).',
 }
 ```
+
+## PHP examples in student-facing content
+
+Display scripts in a dark monospace code block with indentation and line breaks preserved.
+Use CodePanel for named files and interactive examples. In lesson bodies, use a
+triple-backtick php fence for a script and single backticks for an inline PHP expression.
+Keep explanations and expected output outside the script. Use InlineText for instructional
+strings and semantic code elements when writing JSX. Keep runnable PHP downloads as plain source.

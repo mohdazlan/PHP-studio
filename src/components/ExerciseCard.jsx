@@ -1,3 +1,4 @@
+import { InlineText } from '../components/LessonText';
 import React, { useState } from 'react';
 import { requestAiHint } from '../utils/researchLog';
 
@@ -90,7 +91,7 @@ export default function ExerciseCard({
       )}
       {title && <h2>{title}</h2>}
       {instructions && (
-        <p className="exercise-instructions">{instructions}</p>
+        <p className="exercise-instructions"><InlineText>{instructions}</InlineText></p>
       )}
 
       {/* The interactive exercise content */}
@@ -127,7 +128,7 @@ export default function ExerciseCard({
       {/* Progressive static hints */}
       {hintsShown > 0 && (
         <div className="hint-box">
-          {hints[hintsShown - 1]}
+          <InlineText>{hints[hintsShown - 1]}</InlineText>
         </div>
       )}
 
@@ -153,7 +154,7 @@ export default function ExerciseCard({
       {/* Solution */}
       {showSolution && solution && (
         <div className="solution-box">
-          <strong>Solution:</strong> {solution}
+          <strong>Solution:</strong> <InlineText>{solution}</InlineText>
         </div>
       )}
     </article>

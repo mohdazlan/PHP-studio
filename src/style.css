@@ -1096,3 +1096,11 @@ main {
 .session-takeaway p { margin: 6px 0 0; }
 .session-security-note { margin: 18px 0 0; font-size: 15px; }
 @media (max-width: 600px) { .session-analogy-cards { grid-template-columns: 1fr; } .session-video, .session-journey, .session-analogy-card { padding: 20px; } }
+
+.php-example, .php-inline, .lesson-page p code {
+  background: #20222f;
+  color: #dbe2ff;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.php-example { padding: 14px 16px; border-radius: 6px; overflow-x: auto; line-height: 1.65; }
+.php-inline, .lesson-page p code { padding: .12em .35em; border-radius: 4px; overflow-wrap: anywhere; }
