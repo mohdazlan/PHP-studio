@@ -214,7 +214,7 @@ export const topic1 = {
         {
           heading: 'File & folder names — use lowercase-with-hyphens',
           calloutType: 'do-this',
-          body: 'The operating system and browser do not care about PHP syntax. Use all-lowercase letters and hyphens for file and folder names — this is the web standard.\n\n✅  user-profile.php\n✅  includes/nav-bar.php\n✅  assets/css/main-style.css\n✅  pages/event-list.php\n\n❌  UserProfile.php    (camelCase — breaks on case-sensitive Linux servers)\n❌  nav bar.php         (space — breaks URLs completely)\n❌  navBar.php          (mixed case — risky on deployment)\n\nImportant: hyphens in a filename are fine because the filename goes inside a string when you include it:\n  require "includes/nav-bar.php";   ✅ valid PHP — the hyphen is inside quotes\n  $nav-bar = "value";               ❌ parse error — hyphen outside quotes is minus',
+          body: 'The operating system and browser do not care about PHP syntax. Use all-lowercase letters and hyphens for file and folder names — this is the web standard.\n\n✅  user-profile.php\n✅  includes/nav-bar.php\n✅  data/plantation-data.php\n✅  assets/css/main-style.css\n✅  assets/images/sago-palm.jpg\n\n❌  UserProfile.php    (camelCase — breaks on case-sensitive Linux servers)\n❌  nav bar.php         (space — breaks URLs completely)\n❌  navBar.php          (mixed case — risky on deployment)\n\nImportant: hyphens in a filename are fine because the filename goes inside a string when you include it:\n  require "includes/nav-bar.php";   ✅ valid PHP — the hyphen is inside quotes\n  $nav-bar = "value";               ❌ parse error — hyphen outside quotes is minus',
         },
         {
           heading: 'PHP variables — use $snake_case',
@@ -237,9 +237,14 @@ export const topic1 = {
           body: 'Apache automatically serves index.php when a folder is accessed without a filename.\nhttp://localhost/dfp40443/ loads dfp40443/index.php — no filename needed in the URL.\nThis is why every project has exactly one index.php at its root.',
         },
         {
-          heading: 'Recommended project folder pattern',
+          heading: 'Recommended project folder pattern (standard PHP norm)',
           calloutType: 'do-this',
-          body: 'htdocs/\n  your-project/          ← folder name: lowercase-with-hyphens\n    index.php              ← entry point\n    includes/              ← reusable PHP files\n      header.php\n      footer.php\n      db.php\n    pages/                 ← one file per page\n      about.php\n      event-list.php\n    assets/                ← CSS, JS, images (not PHP)\n      css/\n      js/\n      images/\n    uploads/               ← user files (never commit to Git)\n    README.md              ← always present',
+          body: 'htdocs/\n  your-project/          ← folder name: lowercase-with-hyphens\n    index.php              ← entry point (home page)\n    about-us.php           ← public page at root (clean URL)\n    our-products.php       ← public page at root (no pages/ subfolder)\n    login.php              ← public auth page at root\n    includes/              ← reusable PHP partials (header.php, footer.php, db.php)\n    data/                  ← PHP data arrays (e.g. plantation-data.php)\n    assets/                ← static files only (not PHP)\n      css/\n      js/\n      images/\n    uploads/               ← user files (never commit to Git)\n    README.md              ← always present',
+        },
+        {
+          heading: 'Why real PHP developers avoid a pages/ folder',
+          calloutType: 'warning',
+          body: 'Beginners sometimes dump sub-pages into a pages/ folder (pages/about-us.php) while leaving index.php at the root. In PHP, that creates an instant bug:\n\n1. Shared includes break relative paths — if includes/header.php loads assets/images/logo.png, it works on index.php, but breaks (404) on pages/about-us.php because it is one folder deeper.\n2. Every navigation link needs fragile ../ prefixes depending on which folder you are in.\n3. Visitors see messy URLs like /pages/about-us.php instead of /about-us.php.\n\nKeep public entry pages flat at the project root, and reserve subfolders strictly for roles: includes/, data/, assets/, and uploads/.',
         },
         {
           heading: 'What goes in a README.md?',

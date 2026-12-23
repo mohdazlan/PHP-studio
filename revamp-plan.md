@@ -562,3 +562,14 @@ src/
 - `src/hooks/useParticipantSession.js`, `useProgress.js`, `useResearchConsent.js`, `src/components/ParticipantAuthBar.jsx`, `Layout.jsx`, `ResearchPage.jsx` — participant code sign-in/register/logout modal with cross-device progress sync, clean shared-PC logout reset, and voluntary guest mode preserved
 - `tests/participantAuth.test.mjs` — verified matric-ID rejection, PIN hashing, HMAC tokens, and `/api/auth` flows; `npm test` (16/16 passing) and `npm run build` (57 modules, 0 errors) passed after final edits
 - `user-guide.md` created for students and lecturer; `README.md` and `research/pilot-materials.md` updated to link the guide and Participant Code workflow
+
+## Classroom supplements completed in the current collaboration
+
+The Topic 2 additions now include PDF-derived loops and arrays practice, a separate
+Latihan workbook subsection, consistent PHP formatting, three array visualizations,
+Pak Din’s function animation, a BMI call/return trace and a portal favicon.
+
+See [PROGRESS.md](PROGRESS.md) for the current implementation and validation record.
+Earlier test counts in this plan describe their historical implementation stages.
+The latest feature verification passed all 16 existing tests and a production build.
+Public deployment of this batch has not been verified.

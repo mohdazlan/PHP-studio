@@ -80,6 +80,19 @@ export default function ConceptLessonPage() {
         </Callout>
       ))}
 
+      {/* Cross-link to practical PHP folder & naming lab */}
+      {topicId === '1' && lessonSlug === 'file-and-folder-naming' && (
+        <Callout type="do-this">
+          <p style={{ fontWeight: 700, marginBottom: '6px' }}>See these conventions in action — Gutherie Plantation PHP Bootcamp Lab</p>
+          <p style={{ marginBottom: '12px' }}>
+            Compare a broken <code>pages/</code> folder against a standard PHP root architecture, pass the 8-item Naming Code-Review Gate, and build a full multi-page PHP project with arrays, loops, includes, and sessions.
+          </p>
+          <Link to="/topic/2/gutherie-plantation" className="button primary">
+            Open Gutherie Plantation Lab →
+          </Link>
+        </Callout>
+      )}
+
       {/* Quiz */}
       {lessonData.quiz?.length > 0 && (
         <section style={{ marginTop: '40px' }}>

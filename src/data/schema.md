@@ -145,3 +145,21 @@ Use CodePanel for named files and interactive examples. In lesson bodies, use a
 triple-backtick php fence for a script and single backticks for an inline PHP expression.
 Keep explanations and expected output outside the script. Use InlineText for instructional
 strings and semantic code elements when writing JSX. Keep runnable PHP downloads as plain source.
+
+## Visual teaching supplements
+
+Use CodePanel for the full runnable example and highlight its active line during a trace.
+Identify arguments, parameters, returned values and browser output explicitly.
+Use downward blue arrows for BMI calls and upward green arrows for returns.
+Respect prefers-reduced-motion for animated movement and provide manual stepping,
+replay and readable text for each state.
+
+The array demonstrations are grouped in indexed, associative and multidimensional
+order. Keep the index separate from the human-facing guest number. Nested-loop traces
+show which record remains selected while the inner loop advances.
+
+The BMI trace reads src/examples/klinik.php as raw source. Its line references must be
+updated whenever that source changes. Verify displayed outputs against PHP execution.
+The warung trace must preserve echo timing and the implicit null return.
+
+Track additions and their verified behavior in [PROGRESS.md](../../PROGRESS.md).

@@ -4,7 +4,7 @@ A Head First-inspired interactive learning companion for **DFP40443 Full-Stack W
 
 Covers all five course topics (Weeks 1–14) with four exercise types: Spot the Bug, Fill in the Blank, Code Magnets, and Be the Interpreter.
 
-> **Theme:** Every example, exercise, and scenario is built around a **Student Management System (SMS) portal** — the same project students will build throughout the course.
+> **Theme:** Core exercises follow a Student Management System portal. Supplementary classroom activities use familiar Malaysian settings including a kenduri, kedai runcit, warung and fictional clinic.
 
 ## Quick start
 
@@ -65,7 +65,7 @@ src/
 │   ├── curriculum.js          # Full 5-topic navigation tree
 │   ├── schema.md              # Exercise data shape documentation
 │   ├── topic1.js              # T1 concept + quiz content
-│   ├── topic2.js              # T2 PHP exercise content (5 lessons)
+│   ├── topic2.js              # T2 PHP exercise content
 │   ├── topic3.js              # T3 MySQL exercise content
 │   ├── topic4.js              # T4 Dynamic app exercise content
 │   └── topic5.js              # T5 concept + quiz content
@@ -135,7 +135,7 @@ See [user-guide.md](user-guide.md) for full student & lecturer instructions (Par
 | 7 | `sessions-and-cookies` | Sessions & Cookies |
 | 8 | `secure-coding` | Secure Coding Practices |
 
-> Lessons 3 & 4 (`functions`, `arrays`) were added 2026-12-11 with full SMS-themed exercises. All Topic 2.0 examples use Student Management System context (students, marks, GPA, enrolment).
+> Lessons 3 & 4 (`functions`, `arrays`) were added 2026-12-11 with full SMS-themed exercises. Classroom supplements also use everyday Malaysian settings.
 
 ## Adding content
 
@@ -146,10 +146,33 @@ Exercise data lives in `src/data/topic*.js`. See `src/data/schema.md` for the da
 - All PHP in exercises uses **procedural style** — no PDO, no OOP
 - Database exercises use `mysqli_*` functions only
 - Variable names: `$snake_case`; function names: `snake_case()`; file/folder names: `lowercase-with-hyphens`
-- All exercise scenarios reference the **Student Management System portal** (students, courses, marks, GPA, enrolment status)
+- Core exercises use the Student Management System portal. Classroom supplements may use familiar local settings.
+- Display PHP scripts in dark monospace code blocks and inline expressions in semantic code elements. Follow [the authoring schema](src/data/schema.md).
 
 The modular coding workshop starter lives in `labs/marks-workshop/`. After editing its files, rebuild the student download from the repository root with `(cd labs && zip -FS -X -r ../public/labs/marks-workshop.zip marks-workshop -x "*/.*")`.
 
 ## Teaching approach
 
 Design new PHP lessons for students with average prior experience who learn best through pictures. Start with a labelled diagram, a small hard-coded example and its visible output. Introduce one change at a time before asking students to apply the idea in a practical lab.
+
+## Classroom supplements and animations
+
+| Lesson | Added content |
+|---|---|
+| Control Flow & Loops | Predict–run–explain practice for for, while and foreach, plus class marks |
+| Arrays | Kenduri indexed trace, associative stock animation, multidimensional student-results trace, four scenarios and three extensions |
+| Functions | Pak Din argument/return/echo animation and BMI call/return arrows linked to active PHP lines |
+| Latihan workbook | Separate ten-exercise Campus Print Desk subsection at /topic/2/latihan-workbook |
+
+The Arrays animations appear below the lesson title in indexed, associative and
+multidimensional order. Their anchors are #indexed-array, #associative-array and
+#multidimensional-array. The workbook is available from the Topic 2 overview and sidebar.
+Its student PDF contains source pages 1–24, with the lecturer key retained in the original.
+
+Teaching components live in src/components/ClassroomPractice.jsx, KenduriTrace.jsx,
+ArrayVisual.jsx, FunctionsWorkshop.jsx, WarungTrace.jsx and BmiTrace.jsx.
+Standalone Three.js scenes and the locally bundled library/license live in public/visuals/.
+The runnable BMI source lives in src/examples/klinik.php. The favicon is public/favicon.svg.
+
+See [PROGRESS.md](PROGRESS.md) for the completed-work record, source materials and
+verification status, and [user-guide.md](user-guide.md) for classroom instructions.

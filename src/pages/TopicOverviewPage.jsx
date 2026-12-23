@@ -60,11 +60,18 @@ export default function TopicOverviewPage() {
         })}
       </div>
       {topic.id === '2' && (
-        <section className="practice-section">
-          <h2>Latihan workbook</h2>
-          <p>Apply the Topic 2 lessons to a Campus Print Desk app. Work through ten linked exercises in XAMPP, from your first PHP page to a saved order.</p>
-          <Link className="button outline" to="/topic/2/latihan-workbook">Open the workbook →</Link>
-        </section>
+        <>
+          <section className="practice-section">
+            <h2>Latihan workbook</h2>
+            <p>Apply the Topic 2 lessons to a Campus Print Desk app. Work through ten linked exercises in XAMPP, from your first PHP page to a saved order.</p>
+            <Link className="button outline" to="/topic/2/latihan-workbook">Open the workbook →</Link>
+          </section>
+          <section className="practice-section" style={{ marginTop: '20px' }}>
+            <h2>Gutherie Plantation PHP Bootcamp Lab</h2>
+            <p>Refactor a Mukah sago plantation brief into a real multi-page PHP project — enforcing standard root folder architecture (no <code>pages/</code> subfolder), shared <code>includes/</code>, arrays, loops, control flow, form processing, and a hardcoded <code>$_SESSION</code> staff login.</p>
+            <Link className="button primary" to="/topic/2/gutherie-plantation">Open Bootcamp Lab →</Link>
+          </section>
+        </>
       )}
     </div>
   );

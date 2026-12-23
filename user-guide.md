@@ -41,7 +41,7 @@ Using a Participant Code lets you keep your progress across devices without shar
 
 ### 4. Working Through Lessons & Exercises
 - **Topics 1.0 & 5.0** contain concept cards and a **Multiple-Choice Quiz**.
-- **Topics 2.0, 3.0, and 4.0** contain hands-on **Head First exercises** (lessons unlock sequentially as you finish each one):
+- **Topics 2.0, 3.0, and 4.0** contain hands-on **Head First exercises** (all lessons are currently accessible):
   - **Spot the Bug:** Click the line of PHP code that contains the error.
   - **Fill in the Blank:** Type the missing PHP keywords, variables, or `mysqli_*` function names, then click **Check answers**.
   - **Code Magnets:** Drag tokens from the pool into the empty slots, then click **Check**.
@@ -127,3 +127,53 @@ select
   count(*) filter (where fallback_used) as used_safe_fallback
 from public.hint_telemetry;
 ```
+
+## Topic 2 classroom activities
+
+### Loops and arrays
+
+In Control Flow & Loops, predict the output before running each local PHP example.
+Trace the counter, condition and output, then explain the stopping rule.
+
+In Arrays, the three animations appear immediately below the title. Use the jump links
+to move between them.
+
+1. Indexed array — step through eight kenduri guests. Ali has index 0 and prints as
+   Guest 1. Each step shows guestNumber = index + 1. Play, Previous guest and Restart
+   let you revisit the sequence.
+2. Associative array — use Langkah to advance the stock animation, Main to play,
+   Jeda to pause and Ulang to reset. Follow the key into $barang and the value into $baki.
+3. Multidimensional array — select Next step to follow one student row, then each
+   subject and mark. Previous and Restart allow students to review the nine output lines.
+
+After the demonstrations, students sketch a structure for each classroom scenario,
+write their PHP locally and compare the result with the revealable checks.
+
+### Functions
+
+The warung demonstration appears under Two orders at Pak Din’s warung. Select return
+or echo, then Play or Next step. Watch the arguments enter the parameter slots and
+compare the caller’s cup variables with the browser output. Returning allows the caller
+to store a tea description. Echo prints it during the call, and the function ends with
+an implicit null value.
+
+Under Pass a result to the next function, the BMI trace shows the caller and the active
+function line connected by arrows. Downward blue arrows carry arguments. Upward green
+arrows carry return values. Choose 50, 70, 85 or 100 kg, with height fixed at 1.70 m.
+Use Play, Pause, Previous, Next step and Restart to follow calculation, classification,
+message composition and printing. The full PHP listing follows the animation and
+highlights the active line. Use these fictional records as programming exercises.
+
+### Latihan workbook
+
+Open Latihan workbook from the Topic 2 overview or sidebar. Download the student PDF
+and work through all ten exercises in one local htdocs/print-practice folder. Each task
+links to its PDF page and the relevant lesson. The sequence covers a catalogue, functions,
+shared layout, POST, validation, sessions, cookies and five final workflow checks.
+
+The PDF’s KEEP/ADD/REPLACE/DELETE directions describe students’ evolving practice code.
+The portal’s source materials and original PDFs have been preserved. The distributed
+student edition contains pages 1–24. The original contains the lecturer key on page 25.
+
+These demonstrations support practice. Their playback controls do not record graded
+exercise completion.

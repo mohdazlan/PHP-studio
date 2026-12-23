@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { curriculum } from '../data/curriculum';
 import { useProgress } from '../hooks/useProgress';
@@ -17,6 +17,12 @@ export default function Sidebar() {
   });
 
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (topicId) {
+      setExpanded((prev) => ({ ...prev, [topicId]: true }));
+    }
+  }, [topicId]);
 
   function toggleTopic(id) {
     setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -95,9 +101,26 @@ export default function Sidebar() {
                       );
                     })}
                     {topic.id === '2' && (
-                      <li><NavLink className="nav" to="/topic/2/latihan-workbook" onClick={() => setMobileOpen(false)}>
-                        Latihan workbook
-                      </NavLink></li>
+                      <>
+                        <li>
+                          <NavLink
+                            className={({ isActive }) => (isActive ? 'nav active' : 'nav')}
+                            to="/topic/2/latihan-workbook"
+                            onClick={() => setMobileOpen(false)}
+                          >
+                            Latihan workbook
+                          </NavLink>
+                        </li>
+                        <li>
+                          <NavLink
+                            className={({ isActive }) => (isActive ? 'nav active' : 'nav')}
+                            to="/topic/2/gutherie-plantation"
+                            onClick={() => setMobileOpen(false)}
+                          >
+                            Gutherie Plantation Lab
+                          </NavLink>
+                        </li>
+                      </>
                     )}
                   </ul>
                 )}
@@ -105,12 +128,6 @@ export default function Sidebar() {
             );
           })}
         </nav>
-
-        <div className="aside-note">
-          Your local lab
-          <br />
-          <strong>localhost / PHP</strong>
-        </div>
       </aside>
     </>
   );
