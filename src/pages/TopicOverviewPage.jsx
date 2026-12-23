@@ -62,9 +62,9 @@ export default function TopicOverviewPage() {
       {topic.id === '2' && (
         <>
           <section className="practice-section">
-            <h2>Latihan workbook</h2>
+            <h2>Campus Print Desk Exercise</h2>
             <p>Apply the Topic 2 lessons to a Campus Print Desk app. Work through ten linked exercises in XAMPP, from your first PHP page to a saved order.</p>
-            <Link className="button outline" to="/topic/2/latihan-workbook">Open the workbook →</Link>
+            <Link className="button outline" to="/topic/2/latihan-workbook">Open Campus Print Desk Exercise →</Link>
           </section>
           <section className="practice-section" style={{ marginTop: '20px' }}>
             <h2>Gutherie Plantation PHP Bootcamp Lab</h2>

@@ -164,16 +164,27 @@ Use Play, Pause, Previous, Next step and Restart to follow calculation, classifi
 message composition and printing. The full PHP listing follows the animation and
 highlights the active line. Use these fictional records as programming exercises.
 
-### Latihan workbook
+### Campus Print Desk Exercise
 
-Open Latihan workbook from the Topic 2 overview or sidebar. Download the student PDF
-and work through all ten exercises in one local htdocs/print-practice folder. Each task
+Open **Campus Print Desk Exercise** from the Topic 2 overview or sidebar (`/topic/2/latihan-workbook`). Download the student PDF
+and work through all ten exercises in one local `htdocs/print-practice` folder. Each task
 links to its PDF page and the relevant lesson. The sequence covers a catalogue, functions,
 shared layout, POST, validation, sessions, cookies and five final workflow checks.
 
 The PDF’s KEEP/ADD/REPLACE/DELETE directions describe students’ evolving practice code.
 The portal’s source materials and original PDFs have been preserved. The distributed
 student edition contains pages 1–24. The original contains the lecturer key on page 25.
+
+### Gutherie Plantation PHP Bootcamp Lab
+
+Open **Gutherie Plantation Lab** from the Topic 2 overview, Topic 2 sidebar, or the cross-link inside Topic 1 Lesson 04 (`File & Folder Naming Conventions`) at `/topic/2/gutherie-plantation`.
+
+This bootcamp lab adapts a static Mukah sago plantation brief into a multi-page procedural PHP project in `htdocs/gutherie-plantation/`:
+
+1. **Folder-Tree Comparator:** Contrast the old HTML `pages/` subfolder against standard flat-root PHP architecture (`index.php`, `about-us.php`, `our-products.php`, `join-us.php`, `login.php`, `logout.php`, plus `includes/`, `data/`, and `assets/`) and trace why `pages/` breaks shared relative paths.
+2. **Naming Conventions Poster & Code-Review Gate:** Review the two naming rules (`lowercase-with-hyphens` for files/folders vs. `$snake_case` / `snake_case()` for PHP variables and functions) and complete the 8-item Pass/Reject review drill.
+3. **Component & Session Flow Simulator:** Toggle between **Public Visitor** and **Staff Logged In (`staff` / `abc123`)** to see how `includes/header.php` echoes `$_SESSION['staff_name']` across all pages and unlocks `if/else` staff pricing, stock badges, and estate totals.
+4. **Seven Build Milestones & Pre-Submission Checklist:** Work through Milestone 0 (`data/plantation-data.php`) to Milestone 6 (`login.php` & `logout.php`), then verify every item in XAMPP using the interactive checklist before zipping `gutherie-plantation`.
 
 These demonstrations support practice. Their playback controls do not record graded
 exercise completion.

@@ -10,7 +10,7 @@ sessions, voluntary research logging and AI hints. Earlier implementation histor
 | Area | Result | Main files |
 |---|---|---|
 | PDF analysis and module placement | Loop and array activities integrated into Topic 2 | src/components/ClassroomPractice.jsx |
-| Separate latihan subsection | Ten Campus Print Desk exercises, PDF page links and lesson review links | src/pages/LatihanWorkbookPage.jsx |
+| Campus Print Desk Exercise | Ten Campus Print Desk exercises (renamed from Latihan workbook, route `/topic/2/latihan-workbook` preserved), PDF page links and lesson review links | src/pages/LatihanWorkbookPage.jsx, Sidebar.jsx, TopicOverviewPage.jsx |
 | Student workbook | Source pages 1–24 distributed separately from the original lecturer key | public/workbooks/latihan-v2-student.pdf |
 | PHP formatting rule | Dark monospace blocks, formatted inline expressions, shared lesson renderer | src/components/LessonText.jsx, src/data/schema.md |
 | Indexed-array animation | Eight kenduri guests, index 0 versus guest number 1, stepping and playback | src/components/KenduriTrace.jsx |
@@ -22,7 +22,9 @@ sessions, voluntary research logging and AI hints. Earlier implementation histor
 | BMI animation | Calls and returns linked by animated arrows, four sample weights and active PHP lines | src/components/BmiTrace.jsx, bmi-trace.css |
 | Runnable BMI example | Validation, calculation, classification and neutral category message | src/examples/klinik.php |
 | Favicon | Original angular ivory P on black with a red accent | public/favicon.svg, index.html |
-| Documentation | Updated overview, classroom instructions, authoring rules and this record | README.md, user-guide.md, src/data/schema.md, PROGRESS.md |
+| Gutherie Plantation PHP Bootcamp Lab | Extrapolated Mukah sago plantation brief into a procedural PHP bootcamp lab at `/topic/2/gutherie-plantation` with folder-tree comparator (ditching `pages/`), naming rules poster & 8-item code-review gate, interactive Visitor vs. Staff (`abc123`) component/session simulator, 7 build milestones and self-check rubric | src/pages/GutheriePlantationPage.jsx, src/components/GutherieVisuals.jsx, src/components/gutherie-plantation.css |
+| Topic 1 naming norm & sidebar cleanup | Updated Topic 1 Lesson 04 to standard flat-root PHP structure (no `pages/`), added cross-link to Gutherie Plantation Lab, removed `Your local lab / localhost / PHP` footer note from sidebar, and added auto-expand on topic navigation | src/data/topic1.js, src/pages/ConceptLessonPage.jsx, src/components/Sidebar.jsx |
+| Documentation | Updated overview, classroom instructions, authoring rules and this record | README.md, user-guide.md, src/data/schema.md, revamp-plan.md, PROGRESS.md |
 
 ## Source materials
 
@@ -32,6 +34,7 @@ sessions, voluntary research logging and AI hints. Earlier implementation histor
 - latihan_v2_php_workbook.pdf, in the same teaching folder.
 - foreach_stok_animation.html, in the same teaching folder.
 - PHP_Functions_Front_of_Class_Guide.pdf, on /Users/azlan/Desktop/.
+- DFK20013 Web Design Technology — Practical Exercise: Gutherie Plantation Website (Set B), adapted and extrapolated into a procedural PHP bootcamp lab (includes, arrays, loops, control flow, POST validation, and hardcoded `staff` / `abc123` sessions).
 
 The original files were preserved. The embedded stock copy uses the bundled Three.js
 library and revised wording to explain that foreach variables retain their values until
@@ -41,7 +44,7 @@ category message. Its classification thresholds remain part of the programming e
 ## Verification completed
 
 - Production builds passed after the feature additions.
-- The existing 16 tests passed after the latest BMI implementation.
+- The existing 16 tests passed after the latest Gutherie Plantation PHP Bootcamp Lab, Campus Print Desk Exercise rename, and sidebar updates.
 - Browser checks covered mobile layouts, workbook links, animation controls and section order.
 - Both array WebGL scenes rendered in Chrome with software rendering enabled.
 - All nine nested-loop output lines matched execution by PHP.

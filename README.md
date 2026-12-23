@@ -46,6 +46,7 @@ src/
 │   ├── CodePanel.jsx          # Dark code block with line numbers
 │   ├── NarratorVoice.jsx      # Head First narrator bubble
 │   ├── ExerciseCard.jsx       # Shared exercise wrapper (static + AI hints)
+│   ├── GutherieVisuals.jsx    # Folder comparator, naming gate & session simulator
 │   └── ParticipantAuthBar.jsx # Anonymous participant code login/logout modal
 ├── exercises/
 │   ├── SpotTheBug.jsx         # Click-the-buggy-line exercise
@@ -60,6 +61,8 @@ src/
 │   ├── ConceptLessonPage.jsx  # T1 & T5 (concept + quiz)
 │   ├── ExerciseLessonPage.jsx # T2–T4 (Head First exercises)
 │   ├── LessonPage.jsx         # Smart router (concept vs exercise)
+│   ├── LatihanWorkbookPage.jsx # Campus Print Desk Exercise (10-step workbook)
+│   ├── GutheriePlantationPage.jsx # Gutherie Plantation PHP Bootcamp Lab
 │   └── ResearchPage.jsx       # Voluntary research participation
 ├── data/
 │   ├── curriculum.js          # Full 5-topic navigation tree
@@ -162,15 +165,16 @@ Design new PHP lessons for students with average prior experience who learn best
 | Control Flow & Loops | Predict–run–explain practice for for, while and foreach, plus class marks |
 | Arrays | Kenduri indexed trace, associative stock animation, multidimensional student-results trace, four scenarios and three extensions |
 | Functions | Pak Din argument/return/echo animation and BMI call/return arrows linked to active PHP lines |
-| Latihan workbook | Separate ten-exercise Campus Print Desk subsection at /topic/2/latihan-workbook |
+| Campus Print Desk Exercise | Separate ten-exercise Campus Print Desk subsection at `/topic/2/latihan-workbook` |
+| Gutherie Plantation PHP Bootcamp Lab | Multi-page procedural PHP lab at `/topic/2/gutherie-plantation` with folder-tree comparator (no `pages/`), naming rules poster & code-review gate, interactive component/session simulator (`staff` / `abc123`), 7 milestones and pre-submission checklist (also cross-linked from Topic 1 Lesson 04) |
 
 The Arrays animations appear below the lesson title in indexed, associative and
-multidimensional order. Their anchors are #indexed-array, #associative-array and
-#multidimensional-array. The workbook is available from the Topic 2 overview and sidebar.
-Its student PDF contains source pages 1–24, with the lecturer key retained in the original.
+multidimensional order. Their anchors are `#indexed-array`, `#associative-array` and
+`#multidimensional-array`. Both **Campus Print Desk Exercise** and **Gutherie Plantation PHP Bootcamp Lab** are available from the Topic 2 overview and sidebar (and the Gutherie Plantation lab is cross-linked from Topic 1 Lesson 04, which enforces flat-root PHP pages + `includes/` + `data/` + `assets/` without a `pages/` subfolder).
+The Campus Print Desk student PDF contains source pages 1–24, with the lecturer key retained in the original.
 
-Teaching components live in src/components/ClassroomPractice.jsx, KenduriTrace.jsx,
-ArrayVisual.jsx, FunctionsWorkshop.jsx, WarungTrace.jsx and BmiTrace.jsx.
+Teaching components live in `src/components/ClassroomPractice.jsx`, `KenduriTrace.jsx`,
+`ArrayVisual.jsx`, `FunctionsWorkshop.jsx`, `WarungTrace.jsx`, `BmiTrace.jsx` and `GutherieVisuals.jsx`.
 Standalone Three.js scenes and the locally bundled library/license live in public/visuals/.
 The runnable BMI source lives in src/examples/klinik.php. The favicon is public/favicon.svg.
 

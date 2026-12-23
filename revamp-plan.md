@@ -565,8 +565,14 @@ src/
 
 ## Classroom supplements completed in the current collaboration
 
-The Topic 2 additions now include PDF-derived loops and arrays practice, a separate
-Latihan workbook subsection, consistent PHP formatting, three array visualizations,
+The Topic 2 additions now include PDF-derived loops and arrays practice, the
+**Campus Print Desk Exercise** subsection (`/topic/2/latihan-workbook`, renamed from
+*Latihan workbook*), the **Gutherie Plantation PHP Bootcamp Lab** (`/topic/2/gutherie-plantation`
+— with folder-tree comparator, naming conventions poster & code-review gate, interactive
+component/session simulator for `staff` / `abc123`, seven milestones and pre-submission checklist),
+Topic 1 Lesson 04 alignment to standard flat-root PHP folder norms (removing the `pages/`
+recommendation), sidebar cleanup (removing the `Your local lab / localhost / PHP` note and
+adding auto-expand on topic change), consistent PHP formatting, three array visualizations,
 Pak Din’s function animation, a BMI call/return trace and a portal favicon.
 
 See [PROGRESS.md](PROGRESS.md) for the current implementation and validation record.

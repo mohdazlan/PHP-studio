@@ -108,7 +108,7 @@ export default function Sidebar() {
                             to="/topic/2/latihan-workbook"
                             onClick={() => setMobileOpen(false)}
                           >
-                            Latihan workbook
+                            Campus Print Desk Exercise
                           </NavLink>
                         </li>
                         <li>

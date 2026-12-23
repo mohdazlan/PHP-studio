@@ -47,7 +47,7 @@ export default function LatihanWorkbookPage() {
   return (
     <article className="lesson-page">
       <Link to="/topic/2">← Back to Topic 2</Link>
-      <h1>Latihan workbook</h1>
+      <h1>Campus Print Desk Exercise</h1>
       <p className="lead">Build a Campus Print Desk order app in ten exercises. Each exercise uses the working files from the one before it.</p>
       <p>Start Apache in XAMPP and create <code>htdocs/print-practice</code> for your own PHP files. Open <code>http://localhost/print-practice/</code> to test each change. Have your class Bootstrap stylesheet ready for exercise 5.</p>
       <a className="button primary" href={workbook} download>Download student workbook (PDF)</a>
